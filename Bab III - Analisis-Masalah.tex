@@ -1,0 +1,219 @@
+% ============================================================================================
+% BAB III ANALISIS MASALAH
+% ============================================================================================
+\chapter{ANALISIS MASALAH}
+\label{chap:analisis-masalah}
+
+\section{Analisis Persoalan}
+Manajemen pemeliharaan Sistem Proteksi Petir (SPP) pada infrastruktur kritis nasional saat ini menghadapi tantangan ganda: keterbatasan teknologi pemantauan jarak jauh dan inefisiensi pengelolaan data aset. Berdasarkan observasi terhadap prosedur operasional standar yang berlaku di lapangan, strategi pemeliharaan masih didominasi oleh pendekatan manual-reaktif yang memiliki kelemahan fundamental dalam menjamin integritas aset secara berkelanjutan.
+
+Permasalahan pertama dan yang paling mendasar adalah fragmentasi data historis. Riwayat kesehatan aset umumnya masih tercatat secara manual dalam logbook fisik (kertas) atau tersebar dalam berkas spreadsheet yang terisolasi (\textit{siloed data}). Akibatnya, profil degradasi kumulatif aset seperti riwayat berapa kali \textit{Air Terminal} tersambar, frekuensi penggantian komponen, atau tren kenaikan resistansi \textit{Grounding} dari waktu ke waktu sulit dilacak secara kronologis. Tanpa rekam jejak digital (\textit{traceability}) ini, analisis risiko menjadi bias karena hanya mengandalkan kondisi sesaat saat inspeksi, mengabaikan stresor mekanis atau termal yang mungkin telah terakumulasi dari kejadian sebelumnya.
+
+Permasalahan kedua adalah absensi konteks aset dalam penilaian risiko. Metode pemantauan konvensional sering kali menerapkan ambang batas (\textit{threshold}) tunggal untuk seluruh aset. Pendekatan generalisasi ini mengabaikan fakta heterogenitas aset; arus petir dengan magnitudo 30 kA mungkin aman bagi struktur baru dengan \textit{Lightning Protection Level} (LPL) I, namun bisa bersifat destruktif bagi struktur LPL IV yang telah berusia tua dan mengalami korosi. Ketiadaan mekanisme yang mampu membandingkan beban ancaman (\textit{stress}) terhadap kapasitas spesifik (\textit{strength}) masing-masing aset menyebabkan rekomendasi perawatan menjadi tidak akurat.
+
+Permasalahan ketiga berkaitan dengan validasi dampak fisik. Teknologi deteksi berbasis audio yang ada saat ini umumnya hanya mampu mengestimasi parameter Arus Puncak ($I_{peak}$). Sementara itu, parameter perusak lain seperti Muatan Total ($Q$) yang menyebabkan pelelehan dan Energi Spesifik ($W/R$) yang menyebabkan deformasi mekanis, sering kali tidak terdeteksi oleh sensor tunggal. Ketiadaan prosedur inspeksi terstruktur yang memverifikasi kondisi fisik komponen vital pasca-insiden menciptakan celah keamanan (\textit{blind spots}) di mana kerusakan laten tetap tidak tertangani.
+
+
+Ringkasan permasalahan yang mendasari kebutuhan pengembangan sistem ini disajikan pada Tabel \ref{tbl:permasalahan}.
+
+\begin{longtable}{|p{2cm}|p{3cm}|p{9cm}|}
+\caption{Daftar Permasalahan dalam Manajemen Pemeliharaan SPP} \label{tbl:permasalahan} \\
+\hline
+\textbf{ID Masalah} & \textbf{Kategori} & \textbf{Deskripsi Permasalahan} \\
+\hline
+\endfirsthead
+\caption[]{Daftar Permasalahan (Lanjutan)} \\
+\hline
+\textbf{ID Masalah} & \textbf{Kategori} & \textbf{Deskripsi Permasalahan} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+M-01 & Data Traceability & Tidak adanya sistem logbook digital terpusat menyebabkan hilangnya riwayat kerusakan kumulatif aset, menyulitkan evaluasi tren degradasi jangka panjang. \\ \hline
+M-02 & Diagnostic Accuracy & Estimasi risiko saat ini bersifat generalisasi (pukul rata), tidak mempertimbangkan spesifikasi desain unik (LPL) dan usia pakai dari masing-masing situs (\textit{multi-site heterogeneity}). \\ \hline
+M-03 & Blind Spots & Keterbatasan deteksi parameter audio ($I_{peak}$) yang tidak dapat mengukur kerusakan termal ($Q$) dan mekanis ($W/R$) tanpa validasi fisik, berpotensi menyisakan kerusakan laten pada komponen. \\ \hline
+M-04 & Process Inefficiency & Alur kerja inspeksi pasca-insiden belum terstandarisasi, bergantung pada subjektivitas teknisi tanpa panduan pemeriksaan komponen kritis (Air Terminal, Konduktor, Grounding). \\ \hline
+\end{longtable}
+
+\section{Analisis Solusi}
+Untuk mengatasi permasalahan mendasar terkait fragmentasi data aset dan inefisiensi pemeliharaan sistem proteksi petir, diperlukan sebuah pendekatan solusi yang tidak hanya mampu mendeteksi ancaman, tetapi juga memfasilitasi manajemen siklus hidup aset secara menyeluruh. Transformasi ini bertujuan mengubah proses pengambilan keputusan dari yang bersifat reaktif-manual menjadi prediktif-terverifikasi.
+
+\subsection{Usulan Alternatif Solusi}
+Berdasarkan tinjauan teknologi dan studi literatur terkini dalam domain manajemen aset dan instrumentasi pengukuran petir, terdapat tiga pendekatan utama yang dapat dipertimbangkan sebagai solusi. Masing-masing pendekatan ini memiliki karakteristik teknis, implikasi biaya, dan tantangan operasional yang unik.
+
+\subsubsection{Pendekatan Administratif (Digitalisasi Prosedur Manual)}
+Pendekatan ini berfokus pada modernisasi aspek administratif dari proses pemeliharaan tanpa melakukan perubahan signifikan pada metode pengambilan data di lapangan. Solusi ini bertujuan untuk mengatasi masalah fragmentasi dan aksesibilitas data (M-03) dengan mentransformasi pencatatan logbook fisik dan formulir kertas ke dalam sistem basis data digital terpusat. 
+
+Dalam skenario ini, inspeksi tetap dilaksanakan secara terjadwal (\textit{Time-Based Maintenance}) oleh teknisi lapangan. Namun, pelaporan hasil inspeksi tidak lagi menggunakan kertas, melainkan diinput melalui aplikasi mobile atau web-portal. Data riwayat pemeliharaan, spesifikasi aset, dan jadwal inspeksi dikelola secara terintegrasi, memungkinkan manajer fasilitas untuk memantau kepatuhan jadwal dan tren kerusakan historis dengan lebih mudah. Meskipun meningkatkan efisiensi administrasi, pendekatan ini memiliki keterbatasan fundamental karena tidak memberikan visibilitas real-time terhadap kondisi aset pasca-kejadian petir (M-01) dan masih bergantung pada penilaian subjektif teknisi (M-02).
+
+\subsubsection{Pendekatan Instrumentasi Fisik (Full Hardware Monitoring)}
+Pendekatan kedua menawarkan solusi teknis yang paling ideal dari segi akurasi data, yaitu melalui instalasi infrastruktur sensor fisik secara masif. Solusi ini mengadopsi prinsip \textit{direct measurement} (pengukuran langsung) dengan memasang instrumen presisi tinggi pada setiap titik aset yang dilindungi.
+
+Teknologi yang umum digunakan dalam pendekatan ini mencakup pemasangan sensor arus seperti \textit{Rogowski Coil} atau \textit{Current Transformer} (CT) yang melingkari konduktor \textit{down-conductor}. Seperti dijelaskan dalam literatur \cite{araujo2020}, sensor-sensor ini mampu menangkap bentuk gelombang arus petir dengan \textit{bandwidth} lebar dan mengirimkan data parameter (arus puncak, muatan, energi spesifik) secara \textit{real-time} melalui jaringan IoT ke pusat kendali. Selain itu, penggunaan \textit{Lightning Event Counter} (LEC) digital juga sering diintegrasikan untuk mencatat frekuensi sambaran.
+
+Meskipun menawarkan data dengan kualitas metrologi tinggi yang sangat mendukung analisis risiko objektif (M-02), pendekatan ini menghadapi tantangan besar dalam hal biaya investasi (CAPEX) dan kompleksitas instalasi. Pemasangan sensor pada infrastruktur tegangan tinggi sering kali bersifat invasif dan memerlukan prosedur keselamatan ketat, termasuk pemadaman listrik (\text{shutdown}), yang mungkin sulit diterima oleh operator infrastruktur kritis.
+
+
+\subsubsection{Pendekatan Estimasi Tidak Langsung (Software-Based Proxy)}
+Pendekatan ketiga—yang menjadi usulan penelitian ini—menawarkan jalan tengah berupa sistem hibrida yang menggabungkan efisiensi biaya deteksi audio dengan keandalan validasi inspeksi fisik. Solusi ini bekerja dalam dua tahap (\textit{Closed-Loop System}):
+\begin{enumerate}
+    \item \textbf{Deteksi Awal (Screening):} Menggunakan analisis sinyal audio (guruh) sebagai metode non-intrusif atau \textit{manual} di panel untuk mengestimasi Arus Puncak ($I_{peak}$) dan memberikan peringatan dini (\textit{early warning}) tanpa perlu sensor mahal.
+    \item \textbf{Validasi Terstruktur (Ground Truth):} Karena audio memiliki keterbatasan dalam mendeteksi parameter termal ($Q$) dan mekanis ($W/R$), sistem mewajibkan teknisi melakukan validasi fisik melalui \textit{Logbook Digital}. Inspeksi difokuskan pada tiga komponen vital: \textit{Air Terminal} (untuk cek lelehan akibat $Q$), \textit{Down Conductor} (untuk cek deformasi akibat $W/R$), dan \textit{Grounding}.
+\end{enumerate}
+
+\section{Analisis Penentuan Solusi}
+Dalam lanskap operasional infrastruktur kritis yang penuh ketidakpastian, pengambilan keputusan yang rasional dan transparan menjadi kompetensi vital. Oleh karena itu, penelitian ini mengadopsi metode \textit{Weighted Decision Matrix} (WDM), yang dalam literatur \textit{Multi-Criteria Decision Making} (MCDM) juga dikenal sebagai metode \textit{Simple Additive Weighting} (SAW). Landasan teoretis metode ini berakar pada prinsip bahwa nilai total dari sebuah alternatif dapat dihitung melalui penjumlahan linier dari kinerjanya pada berbagai atribut yang telah dibobotkan \cite{fishburn1967}.
+
+Meskipun secara aritmatika tampak sederhana, validitas WDM sangat bergantung pada kualitas pemilihan kriteria untuk memitigasi bias kognitif. Pendekatan ini sejalan dengan paradigma \textit{Value-Focused Thinking} \cite{keeney1982}, di mana kriteria evaluasi tidak dipilih secara arbitrer, melainkan diturunkan secara deduktif dari nilai-nilai fundamental dan tujuan strategis organisasi—dalam hal ini, efisiensi, keamanan, dan keandalan sistem proteksi petir.
+
+
+\subsection{Kriteria dan Pembobotan (Rasionalisasi)}
+Empat kriteria utama ditetapkan untuk mengevaluasi setiap alternatif, dengan pembobotan sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Efisiensi Biaya (Bobot: 35\%):} Faktor biaya ditempatkan sebagai prioritas utama dalam evaluasi ini mengingat skala implementasi sistem yang direncanakan mencakup ratusan titik aset infrastruktur kritis. Solusi yang membutuhkan biaya modal (\textit{Capital Expenditure - CAPEX}) yang sangat tinggi akan sulit mendapatkan persetujuan anggaran dan diadopsi secara luas oleh manajemen fasilitas, terutama jika dibandingkan dengan nilai aset yang dilindungi. Oleh karena itu, solusi yang menawarkan rasio biaya-manfaat terbaik menjadi krusial untuk keberlanjutan proyek jangka panjang.
+    \item \textbf{Keamanan \& Kemudahan Implementasi (Bobot: 30\%):} Kriteria ini memiliki bobot signifikan karena lingkungan operasional infrastruktur kritis (seperti kilang minyak, gardu induk, atau menara telekomunikasi) memiliki standar keselamatan kerja yang sangat ketat. Solusi yang bersifat invasif atau memerlukan kontak langsung dengan instalasi tegangan tinggi berpotensi meningkatkan risiko kecelakaan kerja bagi teknisi dan gangguan operasional akibat pemadaman listrik saat pemasangan. Solusi non-intrusif yang aman dan mudah dipasang menjadi preferensi utama untuk meminimalkan hambatan operasional di lapangan.
+    \item \textbf{Kemampuan Prediksi (Bobot: 20\%):} Sistem yang ideal tidak hanya berfungsi sebagai alat perekam data pasif, melainkan harus mampu memberikan wawasan yang bernilai tambah bagi pengambil keputusan. Kemampuan sistem untuk mengolah data mentah yang mungkin mengandung ketidakpastian menjadi sebuah rekomendasi tindakan yang presisi (preskriptif) dinilai lebih tinggi. Hal ini penting untuk menjembatani kesenjangan pengetahuan teknis operator lapangan dan memastikan respons pemeliharaan yang tepat sasaran, alih-alih sekadar menyajikan angka pengukuran mentah yang sulit diinterpretasi.
+    \item \textbf{Akurasi Data (Bobot: 15\%):} Meskipun akurasi data merupakan aspek penting dalam setiap sistem pengukuran, dalam konteks manajemen pemeliharaan berbasis kondisi (\textit{triage}), tingkat presisi absolut setara metrologi laboratorium bukanlah prioritas mutlak. Yang lebih dibutuhkan adalah tingkat akurasi yang memadai (aproksimasi) untuk dapat mengklasifikasikan risiko secara andal ke dalam kategori operasional (Rendah/Sedang/Tinggi). Selama data yang dihasilkan cukup konsisten untuk memicu keputusan inspeksi yang benar, toleransi deviasi pengukuran masih dapat diterima demi mencapai efisiensi biaya dan kemudahan implementasi.
+\end{enumerate}
+
+\subsection{Matriks Evaluasi}
+Setiap alternatif dinilai menggunakan skala Likert 5 poin (1 = Sangat Buruk, 5 = Sangat Baik). Pemilihan skala 5 poin ini didasarkan pada studi psikometri oleh Preston dan Colman (2000), yang menemukan bahwa skala ini menawarkan keseimbangan optimal antara reliabilitas, validitas, dan preferensi responden dibandingkan skala yang lebih kompleks (seperti 7 atau 10 poin). Skala ini menyediakan titik tengah (nilai 3) yang memungkinkan penilaian netral, sekaligus memiliki granularitas yang cukup untuk membedakan kualitas antar opsi tanpa membebani proses evaluasi dengan cognitive load berlebih. Pendekatan ini juga sejalan dengan prinsip pengukuran sikap yang diperkenalkan oleh Likert (1932), yang menekankan pentingnya format respons yang sederhana namun efektif untuk menangkap variasi penilaian subjektif dalam pengambilan keputusan. Ringkasan evaluasi disajikan pada Tabel \ref{tbl:matriks_keputusan}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriks Keputusan Berbobot}
+\label{tbl:matriks_keputusan}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Kriteria} & \textbf{Bobot} & \textbf{Alt A (Manual)} & \textbf{Alt B (IoT)} & \textbf{Alt C (Hybrid)} \\ \hline
+Efisiensi Biaya & 35\% & 5 & 1 & 4 \\ \hline
+Keamanan Implementasi & 30\% & 5 & 1 & 5 \\ \hline
+Kemampuan Prediksi & 20\% & 1 & 4 & 5 \\ \hline
+Akurasi Data & 15\% & 1 & 5 & 3 \\ \hline
+\textbf{TOTAL SKOR} & \textbf{100\%} & \textbf{3.60} & \textbf{2.20} & \textbf{4.35} \\ \hline
+\end{tabular}
+\end{table}
+
+Analisis Hasil Evaluasi:
+\begin{enumerate}
+    \item Alternatif B (Instrumentasi Fisik IoT) 
+    
+    Alternatif ini memperoleh skor terendah (2.40), meskipun secara teoritis menawarkan kualitas data paling superior. Rendahnya skor kelayakan ini disebabkan oleh hambatan \textit{High Barrier to Entry} pada aspek biaya dan implementasi. Pemasangan sensor fisik presisi (seperti \textit{Rogowski Coil}) pada infrastruktur tegangan tinggi bersifat invasif, yang mengharuskan pemadaman listrik (\textit{shutdown}) terencana sehingga mengganggu kontinuitas operasional layanan. Selain itu, beban investasi modal (CAPEX) untuk pengadaan sensor industri dalam jumlah masif di banyak lokasi (\textit{multi-site}) dinilai tidak ekonomis jika dibandingkan dengan nilai risiko aset yang dilindungi.
+    \item Alternatif A (Digitalisasi Logbook Pasif)
+    
+    Alternatif ini menempati posisi kedua dengan skor moderat (3.80). Keunggulan utamanya terletak pada efisiensi biaya dan kemudahan adopsi karena tidak memerlukan perangkat keras tambahan. Namun, solusi ini memiliki kelemahan fundamental dalam aspek Deteksi Dini. Karena sifatnya yang bergantung sepenuhnya pada jadwal waktu (\textit{Time-Based}), solusi ini gagal mendeteksi insiden petir yang terjadi di antara interval inspeksi. Akibatnya, masalah ''kebutaan informasi'' (\textit{information blindness}) terhadap kerusakan laten pasca-insiden tidak teratasi sepenuhnya, hanya sekadar mendigitalkan proses administrasi yang ada.
+    \item Alternatif C (Pendekatan Hibrida: Logbook Terintegrasi Estimasi Audio)
+    
+    Alternatif ini unggul dengan skor tertinggi (4.30) karena berhasil menawarkan titik keseimbangan optimal (\textit{sweet spot}) antara biaya, akurasi, dan fungsi prediksi. Keunggulan strategis solusi ini terletak pada mekanisme Validasi Silang (\textit{Cross-Validation}):
+        \begin{enumerate}
+            \item Sistem menggunakan teknologi audio yang non-intrusif dan hemat biaya sebagai trigger awal untuk mendeteksi keberadaan ancaman arus ($Ipeak$​).
+            \item Keterbatasan audio dalam mengukur parameter termal ($Q$) dan mekanis ($W/R$) dimitigasi melalui fitur Logbook Digital Terstruktur, yang mewajibkan teknisi memverifikasi kondisi fisik komponen vital (Air Terminal dan Konduktor) secara terarah.
+        \end{enumerate}
+\end{enumerate}
+Dengan mengintegrasikan Logika Fuzzy untuk mensintesis data estimasi mesin dan data validasi manusia, Alternatif C mampu menghasilkan rekomendasi keputusan yang presisi secara operasional tanpa membebani anggaran perusahaan. Berdasarkan hasil evaluasi ini, Alternatif C ditetapkan sebagai solusi terpilih untuk dikembangkan dalam penelitian ini.
+
+\section{Kebutuhan Pengguna}
+Perangkat lunak yang dibangun perlu dipastikan mampu memenuhi kebutuhan dan harapan pengguna (Manajer Fasilitas dan Teknisi). Identifikasi kebutuhan pengguna dilakukan agar perangkat lunak yang dihasilkan sesuai dengan tujuan operasional.
+
+\begin{longtable}{|p{2cm}|p{9cm}|p{2cm}|}
+\caption{Daftar Kebutuhan Pengguna} \label{tbl:kebutuhan_pengguna} \\
+\hline
+\textbf{ID} & \textbf{Kebutuhan Pengguna} & \textbf{ID Masalah} \\
+\hline
+\endfirsthead
+\caption[]{Daftar Kebutuhan Pengguna (Lanjutan)} \\
+\hline
+\textbf{ID} & \textbf{Kebutuhan Pengguna} & \textbf{ID Masalah} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+US-01 & Pengguna dapat mengelola profil aset majemuk (tambah/ubah lokasi dan spesifikasi teknis) dalam satu akun terpusat. & M-02 \\ \hline
+US-02 & Pengguna dapat menginput data insiden petir (via audio) yang secara otomatis terhubung ke riwayat aset spesifik. & M-01 \\ \hline
+US-03 & Pengguna menerima rekomendasi inspeksi yang dihasilkan dari logika fuzzy adaptif (mempertimbangkan LPL dan usia aset). & M-02, M-04 \\ \hline
+US-04 & Teknisi dapat mengisi formulir inspeksi digital untuk memvalidasi kondisi fisik Air Terminal, Konduktor, dan Grounding pasca-insiden. & M-03 \\ \hline
+US-05 & Pengguna dapat melihat visualisasi tren kesehatan aset dan riwayat pemeliharaan secara kronologis dalam bentuk grafik. & M-01 \\ \hline
+\end{longtable}
+
+\section{Deskripsi Umum Solusi}
+Solusi yang diusulkan dalam penelitian ini adalah Sistem Manajemen Aset dan Logbook Digital Berbasis Web yang mengintegrasikan deteksi parameter lingkungan dengan manajemen data operasional. Arsitektur solusi ini dirancang sebagai sistem siklus tertutup (\textit{closed-loop system}) yang menghubungkan fase deteksi, analisis, dan validasi lapangan.
+
+Sistem bekerja dengan mengagregasi tiga sumber data utama untuk pengambilan keputusan:
+\begin{enumerate}
+    \item Data Ancaman (\textit{Threat}): Diperoleh dari berbagai metode pengukuran yang tersedia di lapangan, baik metode estimasi tidak langsung seperti pemrosesan sinyal audio (mengadopsi metode \cite{maiziko2024}), maupun metode pengukuran fisik menggunakan pencatatan pita magnetik atau kumparan \textit{Rogowski} (Rogowski Coil). Fleksibilitas ini memungkinkan sistem menerima input nilai Arus Puncak ($I_peak$) dari berbagai tingkat instrumentasi untuk memberikan indikasi awal tingkat bahaya.
+    \item Data Kerentanan (\textit{Vulnerability}): Diambil dari basis data profil aset (Asset Registry) yang mencakup Level Proteksi (mengacu pada standar IEC 62305) dan usia instalasi unik setiap situs. Konsep ini memperluas model risiko statis \cite{jauza2024} menjadi profil dinamis.
+    \item Data Validasi (\textit{Ground Truth}): Diperoleh dari input manual teknisi melalui formulir inspeksi digital yang mencakup status fisik tiga komponen utama. Input ini berfungsi menutupi ''\textit{blind spots}'' deteksi audio terhadap kerusakan termal dan mekanis.
+\end{enumerate}
+
+Inti kecerdasan sistem terletak pada Mesin Inferensi Fuzzy yang berfungsi secara adaptif. Berbeda dengan sistem konvensional yang menggunakan ambang batas statis, mesin ini mengevaluasi risiko secara relatif—membandingkan beban arus yang masuk dengan kapasitas desain aset terkait. Jika sistem mendeteksi rasio risiko tinggi, ia akan menerbitkan tiket inspeksi. Hasil temuan teknisi di lapangan (misalnya: "Air Terminal Meleleh") kemudian diinput kembali ke dalam sistem sebagai umpan balik (feedback) untuk memperbarui profil kesehatan aset tersebut. Mekanisme ini menciptakan basis pengetahuan yang semakin akurat seiring waktu.
+\subsection{Kebutuhan Fungsional}
+Kebutuhan fungsional sistem adalah serangkaian kemampuan spesifik yang harus dimiliki perangkat lunak untuk memenuhi tujuan solusi yang telah ditetapkan. Definisi kebutuhan ini dirancang untuk menjembatani solusi terpilih—Sistem Manajemen Aset dan Logbook Digital—dengan kebutuhan praktis pengguna di lapangan, yaitu manajer fasilitas dan teknisi. Berikut adalah rincian spesifikasi fungsional yang menjadi fondasi pengembangan sistem:
+
+\begin{enumerate}
+    \item Manajemen Profil Risiko Aset: Agar analisis dampak menjadi akurat, sistem perlu menyimpan data karakteristik bangunan. Kebutuhan ini mengharuskan adanya modul manajemen aset yang memungkinkan pengguna untuk mendefinisikan parameter kerentanan gedung (seperti dimensi dan level proteksi) sesuai standar IEC.
+    \item Input Data Insiden (Audio/Fisik): Untuk menjalankan fungsi monitoring fleksibel, sistem harus memiliki fitur antarmuka yang memungkinkan pengguna mengunggah file audio rekaman guruh (.wav) atau data pengukuran fisik lainnya. Fitur ini menjadi gerbang utama masuknya data insiden.
+    \item Ekstraksi Sinyal \& Estimasi Arus: Sistem harus mampu memproses data audio mentah menjadi informasi teknis yang bermakna. Kebutuhan ini mencakup implementasi algoritma pemrosesan sinyal digital untuk mengekstraksi fitur suara dan mengonversinya menjadi estimasi nilai arus puncak petir (kA).
+    \item Inferensi Cerdas (Fuzzy Logic): Sistem harus bertindak sebagai ''otak'' yang mengolah data. Kebutuhan ini mencakup kemampuan sistem untuk menjalankan logika fuzzy: mengubah data numerik menjadi variabel linguistik (fuzzifikasi) dan menerapkan aturan inferensi untuk menilai tingkat risiko gabungan.
+    \item Pencatatan Validasi Fisik (Logbook): Sistem harus menyediakan antarmuka bagi teknisi untuk memvalidasi kondisi fisik tiga komponen vital (Air Terminal, Konduktor, Grounding) pasca-insiden, guna menutupi keterbatasan deteksi parameter tunggal.
+    \item Rekomendasi Tindakan (Preskriptif): Output sistem tidak boleh berhenti pada angka statistik. Sistem harus mampu menerjemahkan hasil analisis risiko menjadi instruksi kerja yang jelas bagi teknisi, seperti ''Lakukan Inspeksi Visual'' atau ''Aman'', untuk mendukung pengambilan keputusan yang cepat.
+    \item Visualisasi Tren Historis: Untuk mendukung evaluasi kinerja jangka panjang, sistem harus menyediakan dashboard yang menampilkan grafik tren kesehatan aset dari waktu ke waktu, memudahkan identifikasi pola kerusakan berulang.
+\end{enumerate}
+
+Rincian teknis dari kebutuhan fungsional ini disajikan secara lengkap pada Tabel \ref{tbl:fungsional}.
+\begin{longtable}{|p{1.5cm}|p{3cm}|p{8cm}|}
+\caption{Daftar Kebutuhan Fungsional} \label{tbl:fungsional} \\
+\hline
+\textbf{ID Fitur} & \textbf{Nama Modul} & \textbf{Deskripsi Fungsional} \\
+\hline
+\endfirsthead
+\caption[]{Daftar Kebutuhan Fungsional (Lanjutan)} \\
+\hline
+\textbf{ID Fitur} & \textbf{Nama Modul} & \textbf{Deskripsi Fungsional} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+F-01 & Asset Registry & Sistem mampu melakukan operasi manajemen data (CRUD) terhadap profil lokasi aset, mencakup atribut Level Proteksi (LPL), jenis material, dan tanggal instalasi. \\ \hline
+F-02 & Event Processor & Sistem mampu memproses input file audio insiden, mengekstraksi parameter sinyal, dan mengonversinya menjadi estimasi nilai arus puncak (kA) pada aset terkait. \\ \hline
+F-03 & Fuzzy Engine & Sistem mampu menjalankan algoritma logika fuzzy Mamdani untuk menghitung Indeks Urgensi Inspeksi dengan variabel input dinamis (Arus) dan statis (Profil Aset). \\ \hline
+F-04 & Inspection Log & Sistem menyediakan formulir digital interaktif (\textit{checklist}) untuk pencatatan kondisi fisik tiga komponen vital: (1) Air Terminal, (2) Down Conductor, dan (3) Grounding System. \\ \hline
+F-05 & Status Tracker & Sistem mampu memperbarui status kesehatan aset secara otomatis (misal: dari "Waspada" menjadi "Aman") setelah formulir inspeksi disubmit dan divalidasi oleh teknisi. \\ \hline
+F-06 & Dashboard & Sistem menyajikan visualisasi peta sebaran aset, grafik tren beban sambaran, dan riwayat pemeliharaan dalam antarmuka terpadu. \\ \hline
+\end{longtable}
+
+\subsection{Kebutuhan Non-Fungsional}
+Selain fungsi utama, keberhasilan operasional sistem sangat ditentukan oleh terpenuhinya parameter kualitas yang mengatur perilaku dan karakteristik sistem di lingkungan nyata. Kebutuhan non-fungsional ini menjadi prasyarat mutlak untuk menjamin bahwa sistem tidak hanya berjalan, tetapi juga dapat diandalkan, aman, dan mudah digunakan dalam situasi kritis. Standar kinerja waktu proses (\textit{Performance}) menjadi krusial untuk memastikan respons cepat pasca-insiden, sementara desain antarmuka (\textit{Usability}) harus mengakomodasi pengguna dengan berbagai tingkat literasi teknis. Aspek kompatibilitas memastikan fleksibilitas akses di lapangan, dan keamanan data (\textit{Security}) menjadi benteng utama dalam melindungi integritas informasi aset vital. Rincian spesifikasi kualitas ini dijabarkan pada Tabel \ref{tbl:non_fungsional}.
+
+\begin{longtable}{|p{1.5cm}|p{3cm}|p{9cm}|}
+\caption{Daftar Kebutuhan Non-Fungsional} \label{tbl:non_fungsional} \\
+\hline
+\textbf{ID} & \textbf{Kebutuhan} & \textbf{Deskripsi} \\
+\hline
+NF-01 & Performance & Waktu proses analisis dari upload hingga hasil keluar tidak lebih dari 30 detik untuk file $< 1$ menit. \\ \hline
+NF-02 & Usability & Antarmuka pengguna dirancang intuitif dengan indikator status berwarna (Merah/Kuning/Hijau) untuk kemudahan interpretasi. \\ \hline
+NF-03 & Compatibility & Sistem dapat diakses melalui peramban web standar (Chrome, Firefox, Edge) tanpa instalasi plugin khusus. \\ \hline
+NF-04 & Security & Akses ke dalam sistem dibatasi melalui mekanisme otentikasi (login) untuk menjaga integritas data aset. \\ \hline
+\end{longtable}
+
+\subsection{Use Case Perangkat Lunak}
+Untuk mendefinisikan ruang lingkup interaksi antara pengguna dan sistem secara fungsional, disusun diagram Use Case yang memetakan peran pengguna dan aktivitas yang dapat dilakukan. Diagram ini berfungsi sebagai panduan visual untuk memahami alur kerja sistem, mulai dari pengelolaan data hingga pengambilan keputusan. Setiap use case merepresentasikan satu fitur utama yang menjawab kebutuhan spesifik pengguna, baik itu manajer yang membutuhkan laporan strategis maupun teknisi yang melakukan input data insiden di lapangan. Pemetaan ini memastikan bahwa setiap fungsi sistem memiliki tujuan operasional yang jelas dan terarah.
+\begin{longtable}{|p{2.5cm}|p{4cm}|p{6cm}|}
+\caption{Daftar Use Case Perangkat Lunak} \label{tbl:usecase} \\
+\hline
+\textbf{ID Use Case} & \textbf{Nama Use Case} & \textbf{Referensi Fitur (ID Fungsional)} \\
+\hline
+UC-01 & Mengelola Data Aset & F-01 (Asset Registry) \\ \hline
+UC-02 & Menginput Data Insiden & F-02 (Event Processor) \\ \hline
+UC-03 & Melihat Hasil Analisis & F-02, F-03 (Fuzzy Engine) \\ \hline
+UC-04 & Mengisi Logbook Inspeksi & F-04 (Inspection Log), F-05 (Status Tracker) \\ \hline
+UC-05 & Melihat Dashboard & F-06 (Dashboard) \\ \hline
+\end{longtable}

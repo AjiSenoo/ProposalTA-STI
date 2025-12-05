@@ -1,0 +1,119 @@
+% ============================================================================================
+% BAB IV DESAIN SOLUSI
+% ============================================================================================
+\chapter{DESAIN SOLUSI}
+\label{chap:desain-solusi}
+
+Bab ini menjelaskan perancangan teknis dari Sistem Manajemen Aset dan Logbook Digital yang dikembangkan. Fokus utama desain adalah pada arsitektur perangkat lunak yang mendukung pengelolaan multi-situs dan mekanisme \textit{Fuzzy Inference System} (FIS) adaptif sebagai mesin pengambil keputusan \cite{panmala2023, soni2023}. Sistem ini dirancang sebagai platform integrasi yang menerima input data parameter petir (baik dari estimasi audio maupun pengukuran fisik) dan data profil aset, kemudian memprosesnya untuk menghasilkan rekomendasi pemeliharaan yang presisi.
+
+\section{Arsitektur Sistem}
+Sistem dirancang menggunakan arsitektur perangkat lunak berbasis web dengan pola desain \textit{Model-View-Controller} (MVC). Pola ini dipilih untuk memisahkan logika komputasi cerdas, manajemen data multi-situs, dan antarmuka interaksi pengguna, sehingga menjamin skalabilitas dan kemudahan pemeliharaan sistem \cite{maiziko2024, turban2011}.
+
+\subsection{Komponen Arsitektur}
+Dalam konteks manajemen aset ini, arsitektur MVC diimplementasikan sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Model (Logic \& Data Layer):} Komponen ini merepresentasikan logika bisnis inti \cite{turban2011}. Di sini, Model bertanggung jawab atas dua fungsi utama:
+    \begin{itemize}
+        \item \textit{Mesin Inferensi:} Memproses data input (Rasio Stres dan Indeks Degradasi).
+        \item \textit{Modul Pembelajaran:} Mengelola pembaruan profil aset berdasarkan umpan balik dari logbook teknisi.
+    \end{itemize}
+    \item \textbf{View (Presentation Layer):} Komponen ini bertanggung jawab atas antarmuka pengguna (UI). View menampilkan dashboard visualisasi risiko dan menyediakan Formulir Logbook Digital interaktif bagi teknisi \cite{maiziko2024}.
+    \item \textbf{Controller (Orchestration Layer):} Bertindak sebagai perantara yang menangani permintaan HTTP, memvalidasi input, memanggil fungsi Fuzzy Engine, dan menyimpan hasil ke basis data.
+\end{enumerate}
+
+\subsection{Mekanisme Internal Mesin Inferensi (Fuzzy Engine)}
+Komponen Fuzzy Inference Engine dirancang terdiri dari empat sub-modul yang saling berinteraksi secara sekuensial \cite{soni2023}:
+\begin{enumerate}
+    \item \textbf{Antarmuka Fuzzifikasi:} Mentransformasi nilai masukan tegas (\textit{crisp inputs}) menjadi variabel linguistik (seperti ``Rendah'', ``Sedang'', ``Tinggi'') berdasarkan fungsi keanggotaan.
+    \item \textbf{Basis Pengetahuan:}
+    \begin{itemize}
+        \item \textit{Data Base:} Definisi parameter fungsi keanggotaan fuzzy.
+        \item \textit{Rule Base:} Kumpulan aturan logika IF-THEN yang merepresentasikan heuristik pakar \cite{panmala2023}.
+    \end{itemize}
+    \item \textbf{Logika Inferensi:} Unit pemrosesan utama yang mensimulasikan pengambilan keputusan manusia menggunakan metode Mamdani dengan komposisi Max-Min \cite{turban2011}.
+    \item \textbf{Antarmuka Defuzzifikasi:} Mengonversi himpunan fuzzy output kembali menjadi nilai skalar tunggal (crisp output) berupa Indeks Urgensi Inspeksi menggunakan metode \textit{Centroid}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/architecture.png}
+    \caption{Arsitektur Sistem Manajemen Aset (Closed-Loop)}
+    \label{fig:arsitektur_sistem}
+\end{figure}
+
+\section{Perancangan Logika Fuzzy (Fuzzy Inference System) Adaptif}
+Berbeda dengan sistem konvensional yang menggunakan ambang batas arus absolut, desain logika fuzzy pada penelitian ini menerapkan pendekatan adaptif di mana sistem menilai risiko berdasarkan beban relatif yang diterima aset terhadap kapasitas desainnya.
+
+\subsection{Variabel Input (Fuzzifikasi)}
+Sistem ini menggunakan dua variabel input utama untuk proses fuzzifikasi. Variabel pertama adalah Rasio Stres Arus (\textit{Current Stress Ratio}) yang menggantikan input arus mentah. Nilai ini dihitung dengan membagi Estimasi Arus Puncak ($I_{event}$) dengan Kapasitas Desain Maksimum Aset ($I_{maxdesign}$) sesuai Level Proteksi (LPL) aset tersebut, sebagaimana dirumuskan dalam persamaan berikut:
+
+\begin{equation}
+Ratio = \frac{I_{event}}{I_{maxdesign}}
+\end{equation}
+
+Variabel input kedua adalah Indeks Degradasi Aset (\textit{Asset Degradation Index}) yang merepresentasikan kesehatan aset sebelum terkena sambaran baru. Nilai indeks ini dikalkulasi dari akumulasi usia aset dan riwayat kerusakan yang tercatat dalam logbook sebelumnya.
+
+\subsection{Basis Aturan (Rule Base)}
+Basis pengetahuan sistem dibangun di atas matriks aturan logika IF-THEN yang memetakan interaksi non-linier antara beban ancaman dan ketahanan aset. Matriks ini dirancang untuk merefleksikan prinsip manajemen risiko bahwa aset yang lemah tidak memerlukan beban besar untuk mengalami kegagalan. Pemetaan aturan dasar disajikan pada Tabel IV.1 berikut.
+
+\begin{table}[h]
+\centering
+\caption{Matriks Aturan Fuzzy}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Kondisi Aset / Rasio Stres} & \textbf{Rendah} & \textbf{Sedang} & \textbf{Tinggi} \\ \hline
+\textbf{Prima} & Inspeksi Rutin & Inspeksi Rutin & Inspeksi Prioritas \\ \hline
+\textbf{Degradasi} & Inspeksi Rutin & Inspeksi Prioritas & Inspeksi Darurat \\ \hline
+\textbf{Kritis} & Inspeksi Prioritas & Inspeksi Darurat & Inspeksi Darurat \\ \hline
+\end{tabular}
+\end{table}
+
+Logika aturan di atas didasarkan pada tiga skenario justifikasi utama. Pertama adalah Skenario Overstress, di mana jika rasio stres tinggi namun aset masih dalam kondisi prima, sistem tetap merekomendasikan inspeksi prioritas. Hal ini dikarenakan beban arus yang melebihi kapasitas desain tetap berpotensi merusak komponen fisik secara mekanis atau termal, sehingga validasi integritas struktur tetap diperlukan.
+
+Kedua adalah Skenario Weak Link, yang terjadi ketika aset kritis menerima beban stres rendah. Dalam kondisi ini, sistem menaikkan urgensi menjadi inspeksi prioritas bukan karena besaran arusnya, melainkan karena tingginya tingkat kerentanan aset; sambaran kecil sekalipun dapat memperparah korosi mikroskopis pada aset tua. Skenario terakhir adalah Skenario Catastrophic (\textit{Worst-Case}), yaitu ketika beban berlebih menghantam aset yang sudah lemah (kritis). Probabilitas kegagalan pada kondisi ini mendekati kepastian, sehingga sistem mewajibkan inspeksi darurat untuk mencegah kerusakan fatal pada aset yang dilindungi.
+
+\section{Mekanisme Pembelajaran Sistem (Feedback Loop)}
+Salah satu keunggulan utama sistem ini adalah kemampuannya untuk melakukan kalibrasi mandiri (\textit{self-calibration}) berdasarkan data validasi lapangan \cite{zhao2021}. Alur data dijelaskan sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Input Pengguna (/textit{Ground Truth}):} Teknisi mengisi formulir logbook pasca-insiden. Misalkan sistem memprediksi status ''Aman'', namun teknisi menemukan bahwa klem Down Conductor terlepas (Status: Rusak).
+    \item \textbf{Analisis Diskrepanasi:} Sistem membandingkan \textit{Expected Damage} (dari prediksi Fuzzy) dengan \textit{Actual Damage} (dari Logbook).
+    \item \textbf{Pembaruan Profil Aset:} Jika terjadi kerusakan tak terduga (Actual > Expected), sistem secara otomatis menurunkan skor kesehatan aset di database. Hal ini membuat sistem lebih sensitif memprediksi bahaya pada insiden berikutnya \cite{arsya2024}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{image/sequence.png}
+    \caption{Alur Data Pembelajaran Sistem (Feedback Mechanism)}
+    \label{fig:feedback_loop}
+\end{figure}
+
+\section{Perancangan Basis Data}
+Skema basis data dirancang menggunakan model relasional untuk memastikan integritas rekam jejak (\textit{traceability}). Fokus utama desain database adalah mengakomodasi struktur Multi-Situs dan Logbook Komponen \cite{alquraidi2024}. Diagram ERD disajikan pada Gambar \ref{fig:erd}.
+
+Entitas utama dalam perancangan basis data meliputi \cite{zoro2021, iec62305}:
+\begin{itemize}
+    \item \texttt{Asset\_Registry}: Menyimpan profil unik setiap lokasi ("DNA" Aset), termasuk kapasitas desain maksimum berdasarkan standar LPL.
+    \item \texttt{Lightning\_Events}: Menyimpan data kejadian petir yang menjadi pemicu analisis.
+    \item \texttt{Inspection\_Logs}: Tabel krusial yang berfungsi sebagai "Logbook Digital", menyimpan hasil validasi fisik spesifik pada tiga komponen utama.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{image/ERD.png}
+    \caption{Entity Relationship Diagram (ERD)}
+    \label{fig:erd}
+\end{figure}
+
+\section{Perancangan Antarmuka Pengguna (User Interface)}
+Desain antarmuka difokuskan pada kejelasan alur kerja antara manajer dan teknisi. Komponen antarmuka utama meliputi:
+\begin{enumerate}
+    \item \textbf{Halaman Portofolio Aset:} Menampilkan peta sebaran gedung dengan indikator warna status kesehatan.
+    \item \textbf{Formulir Input Insiden:} Antarmuka untuk memasukkan data ancaman baru (Audio/Manual).
+    \item \textbf{Formulir Logbook Digital:} Checklist Card untuk validasi fisik tiga komponen vital:
+    \begin{itemize}
+        \item Air Terminal (Dampak Muatan $Q$).
+        \item Down Conductor (Dampak Energi Spesifik $W/R$).
+        \item Grounding (Dampak Arus Puncak $I_{peak}$).
+    \end{itemize}
+    \item \textbf{Halaman Rekomendasi:} Menampilkan hasil sintesis Fuzzy berupa instruksi preskriptif.
+\end{enumerate}

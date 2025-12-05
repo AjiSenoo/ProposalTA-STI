@@ -1,0 +1,188 @@
+% ==========================================
+% BAB II STUDI LITERATUR
+% ==========================================
+\chapter{STUDI LITERATUR}
+\label{chap:studi-literatur}
+
+\section{Transformasi Paradigma Pemeliharaan: Tinjauan Tekno-Ekonomi}
+Dalam literatur manajemen aset modern, strategi pemeliharaan diklasifikasikan ke dalam beberapa pendekatan utama yang memiliki karakteristik biaya, risiko, dan kebutuhan teknologi yang berbeda. Sub-bab ini menguraikan definisi konseptual, evolusi historis, dan analisis komparatif antara metode konvensional dan metode berbasis kondisi berdasarkan sintesis studi terdahulu.
+
+\subsection{Time-Based Maintenance (TBM)}
+\textit{Time-Based Maintenance} (TBM), atau sering disebut sebagai pemeliharaan preventif terjadwal, didefinisikan sebagai strategi di mana aktivitas inspeksi, perbaikan, atau penggantian komponen dilakukan berdasarkan interval waktu kalender yang tetap atau jam operasi, terlepas dari kondisi aktual peralatan \cite{bakar2022}.
+
+Pendekatan ini secara historis didasarkan pada asumsi bahwa laju degradasi aset bersifat deterministik dan linear terhadap waktu, mengikuti pola ``kurva bak mandi'' (\textit{bathtub curve}) yang dapat diprediksi. Namun, \cite{southgate2024} dalam tinjauan sistematisnya menyoroti keterbatasan fundamental TBM, khususnya pada aset luar ruangan. Studi tersebut menunjukkan bahwa untuk aset yang terpapar gangguan lingkungan stokastik (seperti sambaran petir acak atau cuaca ekstrem), kurva degradasi tidak mengikuti pola waktu yang linear. Akibatnya, penerapan interval inspeksi yang kaku sering kali menghasilkan dua bentuk inefisiensi ekstrem: penggantian komponen prematur (\textit{over-maintenance}) yang memboroskan sisa usia pakai aset, atau kegagalan katastropik yang terjadi di antara interval inspeksi (\textit{undetected failure}).
+
+\subsection{Condition-Based Maintenance (CBM)}
+Sebagai respons terhadap inefisiensi TBM, paradigma industri bergeser menuju \textit{Condition -Based Maintenance} (CBM). CBM didefinisikan sebagai strategi pemeliharaan yang dipicu bukan oleh jadwal, melainkan oleh indikator obyektif dari kondisi fisik aset yang dipantau secara \textit{real-time} atau interval pendek. \cite{zhao2021} mengonseptualisasikan CBM sebagai pendekatan ``prediksi dan cegah'' (\textit{predict-and-prevent}), di mana intervensi dilakukan hanya ketika parameter diagnostik menunjukkan anomali signifikan.
+\cite{bakar2022} pada jaringan distribusi listrik menunjukkan bahwa strategi CBM mampu mereduksi risiko total kegagalan hingga 34\% dibandingkan metode terjadwal konvensional. Selain itu, studi kasus pada operator infrastruktur gas \cite{gasunie2024} melaporkan bahwa transisi ke CBM dapat menurunkan biaya operasional (OPEX) hingga 12,1\%. Penghematan ini dicapai melalui eliminasi inspeksi fisik rutin yang tidak bernilai tambah dan optimalisasi rantai pasok suku cadang. Dalam konteks kelistrikan, parameter kunci dalam evaluasi ekonomi CBM adalah mitigasi terhadap \textit{Value of Lost Load} (VOLL), yaitu estimasi kerugian ekonomi pelanggan terutama sektor industri akibat terputusnya pasokan listrik secara mendadak.
+
+\section{Fisika Kegagalan (Physics of Failure) Komponen Proteksi Petir dan Karakteristik Petir Tropis}
+Keberhasilan sistem CBM sangat bergantung pada pemahaman mendalam terhadap mekanisme degradasi material yang dipicu oleh karakteristik lingkungan spesifik. Di Indonesia, mekanisme kegagalan komponen proteksi petir tidak dapat dipisahkan dari fenomena unik petir tropis yang berbeda secara fundamental dari asumsi standar global.
+
+Kegagalan pada Sistem Proteksi Petir (\textit{Lightning Protection System}/LPS) merupakan fenomena multifaset yang tidak dapat disederhanakan hanya pada satu variabel tunggal. Standar IEC 62305-1 menggarisbawahi bahwa kerusakan fisik pada infrastruktur proteksi adalah akumulasi dari berbagai stresor---termal, mekanis, dan elektrodinamis---yang masing-masing dipicu oleh parameter arus petir yang berbeda: arus puncak ($I_{peak}$), muatan total ($Q$), dan energi spesifik ($W/R$) \cite{iec62305}. Ketiga parameter ini bekerja secara independen namun simultan, sehingga analisis risiko yang hanya mengandalkan satu parameter sering kali gagal menjelaskan mengapa sebuah sistem yang secara teoritis ``aman'' tetap mengalami kerusakan fatal di lapangan. \cite{miyamoto2023}
+
+\subsection{Arus Puncak ($I_{peak}$) dan Implikasi Dielektrik}
+Sebagai parameter yang paling sering dijadikan acuan dalam klasifikasi tingkat proteksi, Arus Puncak ($I_{peak}$) merepresentasikan amplitudo maksimum yang terjadi dalam durasi mikrodetik \cite{rakov2003}. Namun, perlu dipahami bahwa daya rusak utama dari parameter ini bukanlah pada pelelehan logam, melainkan pada aspek dielektrik dan induksi.
+
+Ketika $I_{peak}$ terinjeksikan ke dalam sistem, laju kenaikan arus ($di/dt$) yang ekstrem memicu lonjakan tegangan induktif dan resistif yang signifikan, atau dikenal sebagai \textit{Ground Potential Rise} (GPR). Implikasi praktisnya adalah risiko terjadinya percikan api (\textit{sparkover}) atau loncatan samping (\textit{side flashing}) apabila jarak pemisah (\textit{separation distance}) antar konduktor tidak memadai. Meskipun jarang menyebabkan deformasi fisik pada logam tebal, parameter ini menjadi ancaman terbesar bagi integritas sambungan (\textit{joints}) yang memiliki impedansi kontak buruk, serta menjadi penyebab utama kegagalan perangkat elektronik internal melalui mekanisme tegangan lebih. \cite{salzmann2020}
+
+\subsection{Muatan Total (Q) dan Erosi Termal Material}
+Berbeda dengan arus puncak yang bersifat impulsif, Muatan Total ($Q$)---yang merupakan integral arus terhadap waktu---berkaitan erat dengan transfer energi panas yang masif. Di wilayah tropis seperti Indonesia, urgensi pemantauan parameter ini meningkat drastis akibat prevalensi \textit{Long Continuing Current} (LCC), di mana arus petir mengalir dalam durasi panjang hingga ratusan milidetik \cite{zhou2021}.
+
+Mekanisme kerusakan yang ditimbulkan oleh $Q$ bersifat termal murni. Energi panas yang dilepaskan pada titik kontak (\textit{arc root}) berbanding lurus dengan besarnya muatan yang ditransfer \cite{bertrand2020}. Konsekuensinya, komponen penerima sambaran seperti \textit{Air Terminal} sangat rentan mengalami degradasi metalurgi, mulai dari erosi material yang menumpulkan ujung finial hingga pelelehan atau perforasi (berlubang) pada pelat atap logam. Hal ini menegaskan bahwa inspeksi visual pada \textit{Air Terminal} adalah prosedur yang tak tergantikan, mengingat besaran $I_{peak}$ yang terukur sensor sering kali tidak berkorelasi linier dengan tingkat kerusakan termal yang disebabkan oleh muatan $Q$ \cite{miyamoto2023}.
+
+\subsection{Energi Spesifik (W/R) dan Stres Elektrodinamis}
+Parameter ketiga, Energi Spesifik atau \textit{Action Integral} ($\int i^2 dt$), merepresentasikan kapasitas arus untuk melakukan kerja mekanis dan pemanasan resistif \cite{rakov2003}. Kerusakan yang dipicu oleh parameter ini sering kali bersifat katastropik secara fisik namun terabaikan dalam analisis elektrik sederhana.
+
+Disipasi energi spesifik yang berlebih pada konduktor penyalur (\textit{Down Conductor}) memicu pemanasan Joule adiabatik---kenaikan suhu yang sangat cepat sehingga panas tidak sempat terbuang---yang dapat menyebabkan konduktor memuai ekstrem atau bahkan meledak jika penampangnya kurang memadai \cite{neagou2022}. Secara simultan, arus impuls yang besar juga membangkitkan Gaya Lorentz yang kuat, menciptakan efek cambuk (\textit{whipping effect}) atau gaya tarik-menarik antar kabel. Manifestasi di lapangan sering kali terlihat dalam bentuk klem penyangga yang terlepas dari dinding, pipa pelindung PVC yang pecah, atau batang konduktor yang bengkok permanen \cite{bertrand2020}. Kondisi ini sangat kritis karena dapat memutus kontinuitas jalur pembumian tanpa peringatan visual yang jelas dari kejauhan.
+
+\subsection{Anomali \textit{Long Continuing Current} (LCC)}
+Berbeda dengan karakteristik petir subtropis yang didominasi oleh impuls singkat berenergi tinggi, petir di wilayah tropis (``Benua Maritim'') memiliki karakteristik unik berupa \textit{Long Continuing Current} (LCC). Studi oleh \textcite{denov2025} mengidentifikasi bahwa LCC adalah aliran arus yang berlangsung dalam durasi yang jauh lebih panjang (bisa mencapai ratusan milidetik) setelah sambaran balik (\textit{return stroke}) utama.
+
+Meskipun amplitudo arusnya mungkin lebih rendah dibandingkan arus puncak impuls, durasi yang panjang ini membawa implikasi termal yang destruktif. Energi panas ($E$) yang dilepaskan ke dalam komponen proteksi berbanding lurus dengan durasi waktu ($t$), mengikuti hukum Joule:
+\begin{equation}
+    E = I^2 \cdot R \cdot t
+    \label{eq:joule_law}
+\end{equation}
+Dengan,
+
+\begin{itemize}
+  \item $E$ : Energi panas (Joule)
+  \item $I$ : Magnitudo arus (Ampere)
+  \item $R$ : Resistansi jalur konduksi atau komponen proteksi (Ohm)
+  \item $t$ : Durasi aliran arus (detik)
+\end{itemize}
+
+Konsekuensinya, komponen proteksi di Indonesia menerima beban stres termal yang jauh lebih besar daripada yang disimulasikan dalam uji standar impuls 8/20 $\mu$s \cite{iec62305}, memicu mode kegagalan yang bersifat termal-kumulatif daripada sekadar tegangan lebih sesaat.
+
+\subsection{Degradasi Semikonduktor pada \textit{Surge Protective Device} (SPD)}
+\textit{Surge Protective Device} (SPD) didefinisikan secara formal dalam standar IEC 62305-3 sebagai perangkat yang dirancang untuk membatasi tegangan lebih transien dan mengalihkan arus surja \textit{surge current}, yang mengandung setidaknya satu komponen non-linear. Secara fundamental, SPD berfungsi sebagai sakelar impedansi yang berubah dari impedansi tinggi ke impedansi rendah dalam hitungan nanodetik saat mendeteksi lonjakan tegangan, menciptakan jalur ekipotensial ke tanah untuk melindungi peralatan hilir. Komponen proteksi utama yang menjadi tulang punggung kinerja ini adalah \textit{Metal Oxide Varistor} (MOV). Secara mikrostruktural, MOV terdiri dari matriks butiran seng oksida ($ZnO$) yang dipisahkan oleh lapisan batas butir (\textit{grain boundaries}) yang membentuk penghalang potensial \textit{Schottky ganda}. Struktur inilah yang memberikan karakteristik non-linear pada MOV, memungkinkannya bertindak sebagai isolator pada tegangan normal dan konduktor pada tegangan surja.
+
+Studi eksperimental oleh \textcite{yang2024} menjelaskan bahwa degradasi MOV tidak bersifat biner (rusak/tidak), melainkan kumulatif. Paparan impuls arus petir berulang menyebabkan akumulasi energi termal adiabatik yang memicu migrasi ion $Zn^{2+}$ di dalam lapisan batas butir. Fenomena migrasi ini mendistorsi penghalang Schottky, yang secara elektrik terukur sebagai peningkatan eksponensial komponen arus bocor resistif ($I_{r}$) pada tegangan kerja normal.
+
+Sisa usia pakai (\textit{Remaining Useful Life}) MOV dapat dimodelkan menggunakan pendekatan kerusakan kumulatif (\textit{Miner's Rule}), di mana setiap kejadian surja berkontribusi pada pengurangan kapasitas energi varistor secara permanen:
+\begin{equation}
+    L_{lost} = \sum_{i=1}^{n} \frac{1}{N_{max,i}}
+    \label{eq:miners_rule}
+\end{equation}
+Dengan $N_{max,i}$ adalah batas ketahanan impuls pada amplitudo arus tertentu sesuai spesifikasi pabrikan. Peningkatan $I_{r}$ yang tidak terdeteksi dapat memicu siklus umpan balik positif termal (\textit{thermal runaway}), yang berujung pada kegagalan eksplosif komponen.
+
+\subsection{Korosi Elektroda Pembumian di Tanah Tropis}
+Kinerja sistem pembumian dalam mendisipasikan arus petir sangat dipengaruhi oleh integritas fisik elektroda logam yang tertanam. Di wilayah tropis, interaksi elektrokimia antara material elektroda dan karakteristik tanah menciptakan tantangan korosi yang spesifik dan agresif \cite{xu2021}.
+
+\textcite{xu2021} dan \textcite{zhang2020} mengidentifikasi korelasi terbalik yang kuat antara resistivitas tanah dan laju korosi, sebuah fenomena yang dikenal sebagai ``Paradoks Resistivitas''. Tanah dengan resistivitas rendah ($\rho$), yang secara elektrik ideal untuk pembumian, secara kimiawi cenderung sangat korosif. Hubungan ini dimodelkan secara matematis sebagai fungsi logaritmik negatif:
+\begin{equation}
+    C_{R} = -k \cdot \ln(\rho) + C_{0}
+    \label{eq:corrosion_rate}
+\end{equation}
+dengan
+
+\begin{itemize}
+  \item $C_{R}$ : Laju korosi (mm/tahun)
+  \item $\rho$ : resistivitas tanah ($\Omega m$)
+  \item $k$ dan $C_{0}$ : konstanta material
+\end{itemize}
+
+Model ini menegaskan bahwa di lingkungan tropis dengan curah hujan tinggi dan tanah vulkanis asam, degradasi penampang elektroda terjadi lebih cepat dari asumsi umur desain standar. Penipisan elektroda ini berimplikasi langsung pada kenaikan impedansi pembumian seiring waktu, yang dapat membahayakan keselamatan peralatan dan manusia di sekitarnya.
+
+\section{Metode Logika Fuzzy untuk Penilaian Kondisi Aset}
+Dalam konteks diagnostik aset infrastruktur, data yang diperoleh dari pengukuran lapangan sering kali memiliki karakteristik ketidakpastian (\textit{uncertainty}) dan ketidaktepatan (\textit{imprecision}). Metode deterministik konvensional sering kali gagal menangkap nuansa kondisi aset yang berada di area ``abu-abu''. Oleh karena itu, Logika Fuzzy (\textit{Fuzzy Logic}) diadopsi sebagai metode komputasi yang \textit{robust} untuk menangani ambiguitas tersebut.
+
+\subsection{Tinjauan Umum Logika Fuzzy}
+Logika Fuzzy (\textit{Fuzzy Logic}) adalah metode komputasi yang didasarkan pada konsep ``derajat kebenaran'' (\textit{degrees of truth}), berbeda dengan logika Boolean konvensional yang hanya mengenal dua kondisi ekstrim, yaitu benar (1) atau salah (0). Konsep ini pertama kali diperkenalkan oleh Lotfi A. Zadeh pada tahun 1965 sebagai cara untuk memproses data dengan memperkenalkan ketidakpastian parsial ke dalam algoritma komputer.
+
+Secara fundamental, logika fuzzy dirancang untuk meniru cara manusia berpikir dan mengambil keputusan. Dalam dunia nyata, penalaran manusia sering kali menggunakan variabel linguistik yang tidak presisi atau ambigu---seperti ``sedikit panas'', ``sangat berisiko'', atau ``kondisi cukup baik''---daripada angka numerik yang kaku. Logika fuzzy menjembatani kesenjangan antara kepresisian mesin dan ketidaktepatan bahasa manusia ini dengan memetakan ruang input ke dalam nilai keanggotaan yang kontinu antara 0 hingga 1.
+
+Dalam arsitektur sistem kendali cerdas, proses logika fuzzy umumnya terdiri dari tiga tahapan utama:
+\begin{enumerate}
+    \item \textbf{Fuzzifikasi (\textit{Fuzzification}):} Proses transformasi nilai input tegas (\textit{crisp}) dari sensor menjadi variabel linguistik fuzzy menggunakan fungsi keanggotaan.
+    \item \textbf{Inferensi (\textit{Inference}):} Proses penalaran yang mengevaluasi input fuzzy berdasarkan basis pengetahuan (\textit{Knowledge Base}) yang berisi aturan ``JIKA-MAKA''.
+    \item \textbf{Defuzzifikasi (\textit{Defuzzification}):} Proses konversi kembali hasil kesimpulan fuzzy menjadi nilai output tegas yang dapat digunakan sebagai rekomendasi keputusan.
+\end{enumerate}
+
+Penerapan logika fuzzy sangat relevan dalam sistem manajemen aset karena kemampuannya menangani data pengukuran lapangan yang sering kali mengandung \textit{noise} dan ketidakpastian, sehingga menghasilkan penilaian kondisi yang lebih realistis dibandingkan metode ambang batas (\textit{threshold}) biner.
+
+\subsection{Fungsi Keanggotaan (Membership Functions)}
+Fungsi keanggotaan adalah kurva matematis yang memetakan nilai input numerik (\textit{crisp}) ke dalam derajat keanggotaan bernilai kontinu antara 0 hingga 1. Pemilihan bentuk fungsi keanggotaan disesuaikan dengan karakteristik fisik data yang diolah:
+\begin{enumerate}
+    \item \textbf{Fungsi Trapesium untuk Parameter Tanah:} Digunakan untuk variabel lingkungan yang memiliki rentang nilai toleransi yang lebar, seperti resistivitas tanah. Zhang et al. menggunakan bentuk ini karena memiliki area \textit{plateau} (datar) di bagian puncaknya. Area datar ini mengakomodasi fluktuasi musiman atau kesalahan pengukuran minor, memberikan stabilitas pada sistem diagnostik.
+    \item \textbf{Fungsi Gaussian untuk Arus Bocor:} Digunakan untuk variabel yang bersifat stokastik dan dinamis seperti arus bocor ($I_r$). Dobric \& Zarkovic merekomendasikan kurva lonceng (Gaussian) karena kemampuannya memberikan transisi yang halus (\textit{smooth differentiable}) antar status kondisi, efektif untuk memfilter \textit{noise} frekuensi tinggi \cite{panmala2023}.
+\end{enumerate}
+
+\subsection{Metode Mamdani dalam DSS}
+Metode Mamdani dipilih sebagai mesin inferensi utama dalam penelitian ini karena kemampuannya yang superior dalam mengakomodasi basis aturan (\textit{Rule Base}) yang intuitif, meniru alur penalaran pakar manusia (\textit{human-like reasoning}). Proses inferensi ini diawali dengan tahap fuzzifikasi, di mana nilai input numerik yang tegas (\textit{crisp inputs}) seperti besaran arus petir dalam kA dan tingkat kerentanan aset dikonversi menjadi variabel linguistik (misalnya: ``Rendah'', ``Sedang'', ``Tinggi'') melalui fungsi keanggotaan yang telah didefinisikan.Transformasi ini memungkinkan sistem untuk memproses data yang memiliki ketidakpastian inheren tanpa kehilangan konteks operasional.
+
+Selanjutnya, sistem melakukan evaluasi aturan menggunakan basis pengetahuan yang disusun dalam format logika ``JIKA-MAKA'' (IF-THEN rules). Pada tahap ini, mesin inferensi menghubungkan anteseden (kondisi input) dengan konsekuen (output) untuk menentukan derajat kebenaran dari setiap aturan yang aktif. Mekanisme ini mensimulasikan bagaimana seorang pakar mengambil keputusan kompleks dengan mempertimbangkan interaksi non-linear antara beban ancaman dan ketahanan aset. Rangkaian proses ini ditutup dengan tahap defuzzifikasi, yaitu metode agregasi seluruh output himpunan fuzzy untuk dikonversi kembali menjadi satu nilai numerik tunggal yang tegas. Nilai akhir inilah yang merepresentasikan Indeks Urgensi Inspeksi, memberikan panduan kuantitatif yang jelas bagi manajer fasilitas untuk menentukan prioritas tindakan pemeliharaan yang diperlukan.
+
+\section{Kerangka Standar Internasional IEC 62305}
+Standar IEC 62305 diakui secara global sebagai dokumen kanonik yang mengatur siklus hidup sistem proteksi petir. Namun, penerapan standar ini di wilayah tropis yang memiliki densitas petir tinggi memerlukan pemahaman kritis terhadap asumsi statistik dan protokol pemeliharaan yang mendasarinya.
+
+\subsection{Protokol Inspeksi dan Pemeliharaan (IEC 62305-3)}
+Analisis terhadap Bab 7 (\textit{Maintenance and inspection of an LPS}) dalam standar IEC 62305 menunjukkan adanya keterbatasan dalam mengakomodasi dinamika operasional modern. Pasal 7.3 secara eksplisit menetapkan bahwa inspeksi harus dilakukan \textit{``periodically at such intervals as determined''} (secara berkala pada interval yang ditentukan). Hal ini dipertegas dalam Annex E (Table E.2), yang merekomendasikan interval inspeksi visual setiap 1 tahun dan inspeksi lengkap setiap 2 tahun untuk proteksi tingkat tinggi (LPL I \& II).
+
+
+Pendekatan berbasis interval waktu (TBM) ini mengasumsikan laju degradasi yang linear dan dapat diprediksi. Validitas asumsi ini gugur ketika dihadapkan pada sifat stokastik (acak) fenomena petir. Berbeda dengan keausan mekanis yang berakumulasi secara gradual, kerusakan akibat petir bersifat \textit{event-driven}; satu kejadian ekstrem dapat mengubah kondisi aset dari ``sehat'' menjadi ``rusak'' dalam sekejap. Sebagaimana diuraikan dalam sub-bab 2.1, jika sebuah struktur tersambar hebat satu hari setelah jadwal inspeksi tahunan, sistem proteksi tersebut akan beroperasi dalam kondisi terdegradasi atau gagal (latent failure) selama 364 hari berikutnya hingga jadwal inspeksi selanjutnya. "Titik buta" operasional ini tidak dapat dimitigasi hanya dengan memperketat interval kalender.
+
+\subsection{Tinjauan Kritis Terhadap Penerapan Standar}
+Meskipun komprehensif sebagai panduan desain, beberapa literatur mengidentifikasi keterbatasan inheren dalam penerapan standar ini untuk operasional pemeliharaan, khususnya di wilayah tropis dan dalam konteks ketersediaan teknologi pemantauan modern:
+\begin{enumerate}
+    \item \textbf{Bias Data Iklim:} \textcite{denov2025} mencatat bahwa parameter desain dalam IEC 62305 didominasi oleh statistik petir dari wilayah beriklim sedang (subtropis). Karakteristik petir tropis, yang ditandai dengan densitas sambaran tinggi dan LCC yang besar, dapat menyebabkan laju degradasi material yang lebih cepat dan intensif daripada yang diantisipasi oleh kurva ketahanan standar.
+    \item \textbf{Keterbatasan Deteksi Kejadian:} Klausul inspeksi pasca-sambaran pada Pasal 7.3 memiliki tantangan implementasi yang signifikan terkait faktor deteksi. Standar tersebut berasumsi bahwa kejadian sambaran selalu ``diketahui'' (\textit{known}). Namun, tanpa instrumentasi deteksi otomatis, kejadian sambaran sering kali tidak teridentifikasi oleh operator gedung (\textit{undetected events}), terutama jika tidak menimbulkan kerusakan fisik eksternal yang nyata. Hal ini berpotensi menyebabkan kondisi \textit{latent failure} pada komponen proteksi internal tidak tertangani.
+\end{enumerate}
+
+\section{Tinjauan Penelitian Terdahulu dan Posisi Penelitian}
+Untuk memetakan posisi kontribusi penelitian ini (\textit{state of the art}), dilakukan perbandingan terhadap berbagai metode dan artefak pemeliharaan Sistem Proteksi Petir (SPP) yang telah ada sebelumnya. Tinjauan ini mencakup pendekatan konvensional berbasis standar, pendekatan berbasis instrumentasi sensor penuh, serta pendekatan berbasis deteksi audio yang menjadi landasan pengembangan sistem ini.
+
+\subsection{Perbandingan Pendekatan Pemeliharaan}
+Secara umum, literatur membagi metode manajemen aset SPP ke dalam dua kategori utama yang dibandingkan dengan usulan penelitian ini:
+\begin{enumerate}
+    \item \textbf{Pendekatan Konvensional (Time-Based Maintenance):} Mengacu pada standar IEC 62305-3, pendekatan ini merupakan praktik paling umum di industri saat ini. Inspeksi dilakukan berdasarkan interval waktu kalender. Kelemahan utamanya adalah adanya ``titik buta'' (\textit{blind spots}) di mana kerusakan akibat sambaran yang terjadi di antara jadwal inspeksi tidak terdeteksi hingga jadwal berikutnya tiba.
+    \item \textbf{Pendekatan Instrumentasi Penuh (Full IoT Monitoring):} Penelitian oleh Araujo \& Visacro (2020) serta implementasi \textit{Smart Lightning System} komersial menggunakan sensor fisik presisi tinggi (seperti Rogowski Coil). Metode ini memberikan data \textit{real-time} yang sangat akurat. Namun, kendala utamanya adalah biaya investasi (CAPEX) yang sangat tinggi dan sifat instalasinya yang invasif (memerlukan pemadaman listrik), sehingga sulit diterapkan secara massal pada aset multi-situs.
+\end{enumerate}
+
+\subsection{Matriks Perbandingan Penelitian (State of the Art)}
+Ringkasan perbandingan antara penelitian/artefak terdahulu dengan sistem yang diusulkan disajikan dalam Tabel \ref{tbl:perbandingan_state_of_the_art}.
+
+\begin{longtable}{ | p{3cm} | p{3.5cm} | p{3.5cm} | p{3.5cm} | }
+\caption{Perbandingan Penelitian Terdahulu dengan Penelitian Usulan}
+\label{tbl:perbandingan_state_of_the_art} \\
+
+\hline
+\textbf{Aspek Pembanding} & \textbf{Standar Konvensional (IEC 62305)} & \textbf{Sistem Monitoring IoT (Full Sensor)} & \textbf{Sistem Usulan (DSS Hybrid)} \\
+\hline
+\endfirsthead
+
+\caption[]{Perbandingan Penelitian Terdahulu dengan Penelitian Usulan (lanjutan)} \\
+\hline
+\textbf{Aspek Pembanding} & \textbf{Standar Konvensional} & \textbf{Sistem Monitoring IoT} & \textbf{Sistem Usulan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+Strategi Dasar & \textit{Time-Based} (Terjadwal) & \textit{Condition-Based} (Real-time Sensor) & \textit{Condition-Based} (Hybrid: Audio + Validasi Manusia) \\
+\hline
+Pemicu Inspeksi & Kalender (misal: 1 tahun sekali) & Parameter Sensor Listrik & Rekomendasi Fuzzy (Prioritas/Rutin) \\
+\hline
+Input Utama & Checklist Manual Kertas & Sinyal Elektromagnetik / Arus & Audio ($I_{peak}$) + Riwayat Aset + Logbook Fisik \\
+\hline
+Metode Analisis & Penilaian Subjektif Teknisi & Ambang Batas Deterministik & \textit{Fuzzy Logic} (Mamdani) Adaptif \\
+\hline
+Parameter Risiko & Statis (Sesuai Standar) & Dinamis (Berdasarkan Arus) & Dinamis \& Relatif (Rasio Stress vs Strength) \\
+\hline
+Manajemen Data & Terfragmentasi (Silo/Fisik) & Terpusat (Cloud Database) & Terpusat (Multi-Tenancy Web App) \\
+\hline
+Biaya \& Instalasi & Rendah / Mudah & Tinggi / Sulit (Invasif, butuh \textit{shutdown}) & Rendah / Mudah (Non-invasif) \\
+\hline
+Kelemahan Utama & \textit{Blind spots} antar jadwal inspeksi; Data historis sering hilang. & Biaya mahal untuk multi-situs; Instalasi butuh \textit{shutdown}. & Akurasi bergantung pada input validasi teknisi di logbook. \\
+\hline
+\end{longtable}
+
+\subsection{Posisi Penelitian}
+Berdasarkan tabel di atas, penelitian ini memposisikan diri sebagai solusi jalan tengah (\textit{middle-ground}) yang menjembatani kesenjangan antara metode manual yang murah namun tidak responsif, dengan metode IoT penuh yang responsif namun mahal.
+
+Kontribusi utama (\textit{novelty}) yang ditawarkan adalah mekanisme \textit{Closed-Loop Feedback}, di mana sistem tidak hanya mendeteksi kejadian petir, tetapi juga ``belajar'' dari hasil inspeksi teknisi (via logbook) untuk memperbarui profil risiko aset secara otomatis. Fitur ini belum ditemukan pada pendekatan deteksi audio murni maupun standar konvensional.

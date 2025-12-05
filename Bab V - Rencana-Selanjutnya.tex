@@ -1,0 +1,130 @@
+% ============================================================================================
+% BAB V RENCANA IMPLEMENTASI
+% ============================================================================================
+\chapter{RENCANA IMPLEMENTASI}
+\label{chap:rencana-implementasi}
+
+Bab ini menguraikan strategi teknis untuk merealisasikan rancangan sistem yang telah didefinisikan, serta metodologi pengujian untuk memvalidasi kinerja sistem. Fokus utama implementasi adalah membangun platform berbasis web yang skalabel untuk manajemen multi-situs, sementara evaluasi difokuskan pada akurasi logika fuzzy adaptif dan efektivitas mekanisme umpan balik (\textit{feedback loop}) dari logbook digital.
+
+\section{Rencana Implementasi}
+
+\subsection{Lingkungan Pengembangan (\textit{Development Environment})}
+Sistem akan dikembangkan menggunakan perangkat keras dan perangkat lunak standar industri untuk memastikan kompatibilitas dan kemudahan replikasi. Spesifikasi lingkungan pengembangan dirincikan sebagai berikut:
+
+\begin{enumerate}
+    \item \textbf{Perangkat Keras:}
+    \begin{itemize}
+        \item Prosesor: Apple M2 Chip (8-core CPU).
+        \item Memori (RAM): Minimum 8 GB Unified Memory (Disarankan 16 GB).
+        \item Penyimpanan: SSD 256 GB.
+    \end{itemize}
+    \item \textbf{Perangkat Lunak (\textit{Tech Stack}):}
+    \begin{itemize}
+        \item Bahasa Pemrograman: Python 3.9+ (Backend \& Fuzzy Logic) dan JavaScript (Frontend).
+        \item Framework Web: Flask atau Django (Python) untuk API Server; React.js atau Vue.js untuk antarmuka pengguna.
+        \item Basis Data: PostgreSQL atau MySQL untuk manajemen data relasional.
+        \item Library Pendukung: \texttt{scikit-fuzzy} (komputasi logika fuzzy), \texttt{pandas} (manipulasi data), \texttt{matplotlib} (visualisasi).
+        \item IDE: Visual Studio Code.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Tahapan Implementasi Sistem}
+Proses pengkodean (\textit{coding}) akan dilakukan dalam tiga modul terpisah sesuai arsitektur MVC:
+
+\begin{enumerate}
+    \item \textbf{Implementasi Basis Data (Model):} Tahap ini melibatkan pembuatan skema tabel relasional (\texttt{Asset\_Registry}, \texttt{Lightning\_Events}, \texttt{Inspection\_Logs}) dan relasi antar tabel (\textit{Foreign Keys}) untuk menjamin integritas data riwayat aset.
+    \item \textbf{Implementasi Logika Bisnis (Controller \& Fuzzy Engine):} Pengembangan algoritma inti yang mencakup:
+    \begin{itemize}
+        \item Fungsi konversi input audio/sensor menjadi nilai arus.
+        \item Fungsi kalkulasi Rasio Stres.
+        \item Algoritma inferensi Fuzzy Mamdani (Fuzzifikasi $\rightarrow$ Evaluasi Rule $\rightarrow$ Defuzzifikasi).
+        \item Algoritma \textit{Feedback Loop} untuk memperbarui skor kesehatan aset pasca-inspeksi.
+    \end{itemize}
+    \item \textbf{Implementasi Antarmuka (View):} Pembuatan halaman web responsif, meliputi Dashboard Peta Aset, Formulir Input Insiden, dan Formulir Logbook Digital yang memuat \textit{checklist} tiga komponen vital.
+\end{enumerate}
+
+\section{Desain Pengujian dan Evaluasi}
+Pengujian dilakukan untuk memastikan bahwa sistem tidak hanya berjalan secara fungsional (bebas \textit{bug}), tetapi juga menghasilkan rekomendasi keputusan yang valid secara operasional.
+
+\subsection{Skenario Pengujian Fungsional (\textit{Black-Box Testing})}
+Pengujian ini bertujuan memverifikasi bahwa seluruh fitur input-output berjalan sesuai spesifikasi kebutuhan. Rencana pengujian disajikan pada Tabel \ref{tbl:pengujian_fungsional}.
+
+\begin{longtable}{|p{2cm}|p{3cm}|p{5cm}|p{4cm}|}
+\caption{Rencana Pengujian Fungsional} \label{tbl:pengujian_fungsional} \\
+\hline
+\textbf{ID Uji} & \textbf{Fitur yang Diuji} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} \\
+\hline
+\endfirsthead
+\caption[]{Rencana Pengujian Fungsional (Lanjutan)} \\
+\hline
+\textbf{ID Uji} & \textbf{Fitur yang Diuji} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+TEST-01 & Asset Registry & Menambah data gedung baru dengan LPL IV. & Data tersimpan dengan kapasitas desain 100 kA. \\ \hline
+TEST-02 & Fuzzy Engine & Input arus ekstrem (200 kA) pada aset baru. & Sistem menghasilkan output ``Inspeksi Prioritas/Darurat''. \\ \hline
+TEST-03 & Logbook Input & Teknisi mengisi form validasi ``Air Terminal Rusak''. & Data tersimpan di tabel \texttt{Inspection\_Logs}. \\ \hline
+TEST-04 & Feedback Loop & Submit logbook dengan status kerusakan fisik. & Skor kesehatan aset di \texttt{Asset\_Registry} menurun otomatis. \\ \hline
+\end{longtable}
+
+\subsection{Skenario Validasi Logika Cerdas}
+Pengujian ini krusial untuk membuktikan bahwa logika Fuzzy Adaptif dan Feedback Loop bekerja lebih baik daripada sistem statis.
+
+\begin{enumerate}
+    \item \textbf{Skenario A: Validasi Sensitivitas Adaptif}
+    \begin{itemize}
+        \item \textit{Tujuan:} Membuktikan bahwa sistem membedakan risiko pada aset yang berbeda untuk beban arus yang sama.
+        \item \textit{Metode:} Menginput arus 40 kA ke dua profil aset berbeda (Aset A: LPL I/Baru vs Aset B: LPL IV/Tua).
+        \item \textit{Ekspektasi:} Aset A berstatus ``Aman/Rutin'', sedangkan Aset B berstatus ``Waspada/Prioritas''.
+    \end{itemize}
+    \item \textbf{Skenario B: Validasi Mekanisme Pembelajaran (\textit{Closed-Loop})}
+    \begin{itemize}
+        \item \textit{Tujuan:} Membuktikan sistem menjadi lebih sensitif setelah ``belajar'' dari kesalahan.
+        \item \textit{Metode:} Input insiden awal (prediksi aman) $\rightarrow$ Input logbook (lapor kerusakan) $\rightarrow$ Input insiden identik berikutnya.
+        \item \textit{Ekspektasi:} Pada insiden berikutnya, sistem harus menghasilkan prediksi risiko yang lebih tinggi dibandingkan insiden awal.
+    \end{itemize}
+\end{enumerate}
+
+\section{Analisis Risiko dan Strategi Mitigasi}
+Identifikasi risiko dilakukan untuk memetakan potensi hambatan yang dapat mengganggu keberhasilan implementasi sistem. Matriks risiko dan mitigasi disajikan pada Tabel \ref{tbl:matriks_risiko}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriks Risiko dan Strategi Mitigasi}
+\label{tbl:matriks_risiko}
+\begin{tabular}{|p{3cm}|c|c|p{5cm}|}
+\hline
+\textbf{Risiko} & \textbf{Dampak} & \textbf{Prob.} & \textbf{Strategi Mitigasi} \\ \hline
+Kegagalan Deteksi Audio & Tinggi & Sedang & \textbf{Redundansi Input:} Sistem tetap mengizinkan input manual ``Kejadian Petir'' oleh teknisi jika audio gagal mendeteksi. \\ \hline
+Konektivitas Buruk (Offline) & Sedang & Tinggi & \textbf{Offline Mode:} Aplikasi menyimpan data logbook lokal di perangkat teknisi dan mengunggah otomatis saat sinyal stabil. \\ \hline
+Human Error (Input Logbook) & Tinggi & Sedang & \textbf{Validasi Visual:} Mewajibkan teknisi mengunggah Foto Bukti pada setiap checklist komponen yang dilaporkan ``Rusak''. \\ \hline
+False Positives (Bias Fuzzy) & Sedang & Sedang & \textbf{Feedback Loop:} Memanfaatkan mekanisme pembelajaran sistem untuk mengkalibrasi ulang skor aset secara otomatis. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Jadwal Pelaksanaan}
+Penelitian dan pengembangan sistem direncanakan berlangsung selama 7 bulan (Februari - Agustus 2025), dengan target utama pelaksanaan Seminar Hasil pada bulan Agustus. Alur kerja disusun secara paralel untuk mengoptimalkan waktu pengembangan dan penulisan laporan.
+
+Visualisasi jadwal pelaksanaan disajikan dalam Gantt Chart pada Gambar \ref{fig:gantt_chart}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{image/gantt chart.png}
+    \caption{Jadwal Pelaksanaan Tugas Akhir (Februari - Agustus 2025)}
+    \label{fig:gantt_chart}
+\end{figure}
+
+Rincian rencana kerja bulanan adalah sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Februari:} Fokus pada studi literatur mendalam mengenai parameter petir ($Q, W/R$) dan penyiapan lingkungan pengembangan (\textit{setup server} \& \textit{database}).
+    \item \textbf{Maret:} Perancangan skema basis data relasional dan desain \textit{mockup} antarmuka. Memulai pengkodean modul Backend (API).
+    \item \textbf{April:} Implementasi penuh algoritma \textit{Fuzzy Inference System} (FIS) adaptif dan mekanisme \textit{feedback loop} pada sistem.
+    \item \textbf{Mei:} Pengembangan antarmuka Frontend (Web Dashboard) dan integrasi formulir Logbook Digital dengan Backend.
+    \item \textbf{Juni:} Penyelesaian integrasi sistem dan pelaksanaan pengujian fungsional (\textit{Black-box testing}) secara menyeluruh.
+    \item \textbf{Juli:} Validasi skenario cerdas, perbaikan \textit{bug}, dan fokus utama pada penulisan Laporan Akhir.
+    \item \textbf{Agustus:} Finalisasi dokumen laporan, pembuatan slide presentasi, dan pelaksanaan Seminar Hasil.
+\end{enumerate}

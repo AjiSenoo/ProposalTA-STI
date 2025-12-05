@@ -1,0 +1,85 @@
+% ==========================================
+% BAB I PENDAHULUAN
+% ==========================================
+\chapter{PENDAHULUAN}
+\label{chap:pendahuluan}
+
+% --- Latar Belakang ---
+\section{Latar Belakang}
+
+Infrastruktur kritis nasional, khususnya di sektor energi, minyak dan gas (migas), serta ketenagalistrikan, menghadapi tantangan operasional yang unik akibat lokasi geografis Indonesia sebagai negara kepulauan tropis. Berada di kawasan ``Benua Maritim'', Indonesia memiliki aktivitas konvektif atmosfer yang sangat tinggi, menjadikannya salah satu wilayah dengan densitas sambaran petir (\textit{lightning flash density}) tertinggi di dunia. Studi terbaru menunjukkan bahwa karakteristik petir di wilayah tropis memiliki perbedaan fundamental dibandingkan wilayah subtropis, terutama pada parameter \textit{Long Continuing Current} (LCC) yang membawa energi termal destruktif, serta variabilitas arus puncak (\textit{peak current}) yang ekstrim \cite{denov2025}. Fenomena ini menempatkan aset vital seperti kilang minyak, menara telekomunikasi, dan jaringan transmisi listrik pada risiko kerusakan katastropik yang konstan.
+
+Selain ancaman nyata, data statistik juga menunjukkan tren kerugian yang mengkhawatirkan. Insiden kebakaran tangki kilang minyak di Balongan (2021) dan Cilacap, serta tingginya frekuensi gangguan transmisi listrik PLN akibat \textit{back-flashover}, mengindikasikan adanya celah keamanan yang serius \cite{antara2021}. Analisis forensik pasca-insiden sering kali mengungkapkan bahwa kegagalan sistem proteksi petir (SPP) bukan semata-mata disebabkan oleh ketiadaan alat proteksi, melainkan akibat degradasi performa komponen---seperti korosi pada elektroda pembumian dan kelelahan (\textit{fatigue}) pada \textit{Surge Protection Device} (SPD) yang tidak terdeteksi sebelum kejadian \cite{zoro2021}.
+
+Permasalahan mendasar dalam pengelolaan aset SPP saat ini adalah dominasi pola pikir ``\textit{Install and Forget}'' dan ketergantungan pada strategi Pemeliharaan Berbasis Waktu (\textit{Time-Based Maintenance} -- TBM). Pendekatan TBM yang mengandalkan inspeksi manual berkala (misalnya setahun sekali) dinilai tidak lagi efisien dan berisiko tinggi. Interval waktu antar-inspeksi menciptakan ``titik buta'' (\textit{blind spots}) di mana degradasi aset akibat faktor lingkungan (kelembaban tinggi, tanah asam) atau stres mekanis pasca-sambaran berulang tidak terpantau \cite{bakar2022}. Standar internasional yang menjadi acuan utama, IEC 62305, meskipun komprehensif dalam fase desain dan penentuan tingkat proteksi, dinilai memiliki keterbatasan dalam memberikan panduan teknis untuk pemantauan kondisi operasional secara \textit{real-time} di lingkungan tropis yang agresif \cite{coppola2024}.
+
+Upaya transisi menuju Pemeliharaan Berbasis Kondisi (\textit{Condition-Based Maintenance} -- CBM) yang ideal sebenarnya telah diusulkan dalam berbagai studi, salah satunya oleh Araujo \& Visacro (2020). Pendekatan ini menyarankan penggunaan instrumentasi penuh dengan sensor fisik presisi tinggi (seperti Rogowski Coil) pada \textit{down conductor} untuk mengukur parameter kritis ($I_{\text{peak}}$, muatan, dan energi spesifik) secara akurat. Namun, implementasi metode ini secara massal terhambat oleh kendala biaya investasi (CAPEX) yang sangat tinggi serta sifat instalasinya yang invasif---sering kali mengharuskan pemadaman sistem (\textit{shutdown}) untuk pemasangan. Akibatnya, solusi ini sulit diterapkan pada infrastruktur yang tersebar luas (\textit{multi-situs}). Di sisi lain, metode deteksi alternatif yang lebih ekonomis, seperti pemrosesan sinyal audio \cite{maiziko2024}, mulai dikembangkan meski masih terbatas pada estimasi parameter ancaman tanpa validasi kondisi fisik aset secara menyeluruh.
+
+Tantangan utama selanjutnya adalah keragaman kondisi aset di lapangan, serta ketiadaan sistem pencatatan terpusat (\textit{centralized logging}) yang menyebabkan riwayat kerusakan aset sering kali hilang. Tanpa data historis yang lengkap mengenai kondisi tiga komponen vital (\textit{Air Terminal}, \textit{Down Conductor}, dan \textit{Grounding}), analisis risiko menjadi tidak akurat karena satu standar keamanan tidak dapat digeneralisasi untuk semua infrastruktur dengan usia pakai berbeda.
+
+Di sisi lain, perkembangan pesat di bidang informatika menawarkan pendekatan komputasi yang mampu menangani kompleksitas tersebut, salah satunya melalui penerapan logika \textit{fuzzy} (\textit{Fuzzy Logic}). Berbeda dengan logika biner yang kaku, logika \textit{fuzzy} memiliki kemampuan untuk memetakan ketidakpastian data dan ambiguitas kondisi fisik aset menjadi keputusan yang terukur layaknya penalaran seorang pakar. Memanfaatkan kemajuan ini, penelitian ini mengusulkan pengembangan platform Manajemen Aset dan Logbook Digital yang terintegrasi dengan mesin inferensi \textit{fuzzy}. Sistem ini dirancang sebagai solusi hibrida yang menggabungkan efisiensi deteksi parameter lingkungan dengan validasi fisik terstruktur, guna mendukung pengambilan keputusan pemeliharaan yang lebih presisi, ekonomis, dan proaktif.
+% --- Rumusan Masalah ---
+\section{Rumusan Masalah}
+Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam penelitian ini adalah sebagai berikut:
+\begin{enumerate}
+    \item Bagaimana merancang arsitektur sistem informasi manajemen aset yang mampu mengakomodasi keragaman spesifikasi (\textit{multi-tenancy}) dari berbagai lokasi Sistem Proteksi Petir (LPS) yang berbeda?
+    \item Bagaimana mekanisme pencatatan insiden (\textit{digital logbook}) yang dapat mengintegrasikan data estimasi arus petir dengan riwayat kondisi tiga komponen vital (\textit{Air Terminal, Down Conductor, Grounding})?
+    \item Bagaimana menerapkan metode \textit{Fuzzy Logic} untuk menghasilkan rekomendasi pemeliharaan yang adaptif, dengan mempertimbangkan rasio beban ancaman (\textit{stress}) terhadap kapasitas unik (\textit{strength}) setiap aset?
+\end{enumerate}
+
+% --- Tujuan ---
+\section{Tujuan}
+Secara umum, penelitian ini bertujuan untuk menghadirkan solusi teknologi informasi berupa Sistem Manajemen Aset dan Logbook Digital yang mampu mentransformasi paradigma pemeliharaan infrastruktur kritis dari pendekatan manual terjadwal (\textit{Time-Based}) menjadi pendekatan cerdas berbasis kondisi aktual (\textit{Condition-Based}). Fokus utamanya adalah menciptakan mekanisme sistematis yang menjembatani kesenjangan antara data parameter fisik ancaman petir dan profil unik ketahanan aset, mengintegrasikannya ke dalam satu platform pengambilan keputusan terpadu.
+
+Melalui pengembangan sistem ini, diharapkan subjektivitas manusia dan hilangnya jejak data (\textit{data traceability}) dalam penilaian risiko pasca-insiden dapat diminimalisasi. Sistem bertujuan untuk memberdayakan pengelola fasilitas dengan kemampuan analisis otomatis dan rekam jejak digital, sehingga integritas sistem proteksi petir dapat terpantau secara presisi, responsif, dan dapat dipertanggungjawabkan secara teknis guna menjamin keberlanjutan operasional aset vital.
+
+Untuk merealisasikan tujuan umum tersebut, penelitian ini menetapkan sasaran-sasaran spesifik sebagai berikut:
+\begin{enumerate}
+    \item Merealisasikan rancang bangun aplikasi berbasis web yang berfungsi sebagai Logbook Digital Multi-Situs, yang mampu mengelola basis data spesifikasi teknis dan riwayat pemeliharaan dari berbagai lokasi aset (\textit{multi-tenancy}) secara terpusat.
+    \item Menyediakan fitur pelaporan insiden dan pemeliharaan terstruktur yang memetakan kondisi fisik pada tiga komponen vital sistem proteksi (\textit{Air Terminal, Down Conductor}, dan \textit{Grounding}), guna memastikan standar inspeksi yang konsisten di lapangan.
+    \item Mengimplementasikan algoritma \textit{Fuzzy Inference System} (FIS) metode Mamdani yang bekerja secara adaptif, memetakan rasio antara estimasi beban arus (dari analisis audio) terhadap kapasitas desain spesifik aset menjadi rekomendasi prioritas inspeksi yang preskriptif.
+\end{enumerate}
+
+% --- Batasan Masalah ---
+\section{Batasan Masalah}
+Untuk menjaga agar penelitian tetap fokus, batasan masalah ditentukan sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Objek Pengamatan:} Sistem manajemen aset dirancang untuk menangani data dari berbagai situs (\textit{multi-site}), namun detail pemantauan fisik dibatasi pada setidaknya tiga komponen utama: \textit{Air Terminal, Down Conductor}, dan \textit{Grounding}.
+    \item \textbf{Input Insiden:} Parameter petir ($I_{peak}$) diperoleh dari hasil pengolahan data atau input manual pada panel \textit{Lightning Protection System}.
+    \item \textbf{Lingkup Logbook:} Pencatatan kondisi komponen dilakukan secara semi-otomatis; sistem memberikan \textit{trigger} inspeksi, namun verifikasi kondisi fisik (Rusak/Baik) tetap dilakukan melalui input form oleh pengguna/teknisi.
+    \item \textbf{Fokus Algoritma:} \textit{Fuzzy Logic} digunakan untuk menentukan prioritas/urgensi inspeksi, bukan untuk menghitung sisa usia pakai (\textit{Remaining Useful Life}) secara pasti.
+\end{enumerate}
+
+% --- Metodologi Pengerjaan TA ---
+\section{Metodologi}
+Penelitian ini dilaksanakan dengan mengadopsi kerangka kerja \textit{Design Science Research Methodology} (DSRM) yang dikembangkan oleh Peffers et al. (2007). Metodologi ini dipilih karena relevansinya dalam menciptakan artefak teknologi berupa sistem informasi yang ditujukan untuk memecahkan masalah praktis dalam manajemen aset infrastruktur kritis. Dalam pelaksanaannya, DSRM yang terdiri dari enam tahapan ini diintegrasikan dengan model pengembangan perangkat lunak \textit{Waterfall} pada fase desain dan pengembangan untuk memastikan sistem dibangun secara terstruktur.
+
+\begin{enumerate}
+    \item \textbf{Identifikasi Masalah dan Motivasi} \\
+    Tahap pertama difokuskan pada analisis kesenjangan (\textit{gap analysis}) dalam prosedur pemeliharaan Sistem Proteksi Petir (SPP) saat ini. Investigasi awal menunjukkan bahwa pendekatan \textit{Time-Based Maintenance} (TBM) memiliki kelemahan fundamental berupa ``titik buta'' pengawasan di antara interval inspeksi. Selain itu, ditemukan masalah fragmentasi data di mana riwayat kesehatan aset sering kali tidak terdokumentasi dengan baik (hilangnya (textit{traceability})), serta masalah generalisasi risiko di mana standar keamanan sering dipukul rata tanpa mempertimbangkan spesifikasi unik setiap gedung. Motivasi penelitian ini adalah untuk mengintegrasikan teknologi deteksi petir dengan sistem pencatatan terstruktur (\textit{digital logbook}) guna menciptakan mekanisme pemantauan yang merekam degradasi aset secara kumulatif.
+
+    \item \textbf{Definisi Tujuan Solusi} \\
+    Berdasarkan masalah yang teridentifikasi, tahap ini menetapkan sasaran untuk merancang sebuah Sistem Manajemen Aset dan Logbook Digital berbasis web. Tujuan spesifik dari solusi ini adalah menciptakan platform terpusat yang mampu:
+     \begin{enumerate}
+        \item Mengelola profil risiko dari berbagai lokasi aset
+        \item Menerima input data insiden petir sebagai pemicu awal
+        \item Memfasilitasi validasi fisik oleh teknisi melalui formulir digital.
+     \end{enumerate}
+     
+     \item \textbf{Desain dan Pengembangan} \\
+    Tahap ini merupakan inti teknis yang mencakup perancangan arsitektur sistem dan implementasi kode. Proses dimulai dengan perancangan basis data relasional untuk menyimpan profil aset (mengacu pada standar IEC 62305) dan log inspeksi historis. Selanjutnya, dilakukan perancangan Mesin Inferensi Fuzzy Adaptif yang menggunakan rasio beban arus (\textit{stress}) terhadap kapasitas desain (\textit{strength}) sebagai variabel input utama.
+
+    \item \textbf{Demonstrasi} \\
+    Tahap ini bertujuan untuk membuktikan kelayakan operasional sistem melalui simulasi skenario kejadian nyata. Skenario pengujian meliputi:
+    \begin{enumerate}
+        \item Simulasi input data audio pasca-sambaran
+        \item Simulasi respons teknisi dalam mengisi logbook inspeksi digital
+        \item Verifikasi mekanisme \textit{feedback loop} di mana sistem memperbarui status kesehatan aset berdasarkan input logbook tersebut.
+    \end{enumerate}
+
+    \item \textbf{Evaluasi} \\
+    Evaluasi dilakukan untuk mengukur kinerja teknis dan keberterimaan pengguna. Pengujian mencakup \textit{Black-Box Testing} untuk memvalidasi fungsionalitas fitur (CRUD Aset, Input Logbook, Dashboard). Selain itu, dilakukan pengujian sensitivitas logika fuzzy untuk memastikan rekomendasi yang dihasilkan relevan. \textit{User Acceptance Testing} (UAT) juga dilakukan untuk menilai kemudahan alur kerja aplikasi bagi teknisi.
+
+    \item \textbf{Komunikasi} \\
+    Tahap terakhir melibatkan dokumentasi seluruh proses penelitian, mulai dari identifikasi masalah hingga desain solusi logbook digital, ke dalam laporan Tugas Akhir. Hasil penelitian ini akan dipresentasikan sebagai kontribusi ilmiah dalam modernisasi manajemen aset infrastruktur.
+\end{enumerate}

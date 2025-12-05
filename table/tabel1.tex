@@ -1,0 +1,140 @@
+% ============================================================================================
+% BAB III ANALISIS MASALAH
+% ============================================================================================
+\chapter{ANALISIS MASALAH}
+\label{chap:analisis-masalah}
+
+Bab ini menguraikan tahapan analisis masalah yang mendasari pengembangan Sistem Pendukung Keputusan (DSS). Pembahasan dimulai dari analisis kondisi sistem pemeliharaan saat ini, identifikasi kebutuhan pengguna dan sistem, serta analisis alternatif solusi untuk menentukan pendekatan terbaik dalam menyelesaikan permasalahan pemeliharaan Sistem Proteksi Petir (SPP).
+
+\section{Analisis Kondisi Saat Ini}
+Berdasarkan observasi lapangan dan studi literatur terhadap standar \textit{International Electrotechnical Commission} (IEC) 62305-3, prosedur manajemen aset sistem proteksi petir yang berlaku saat ini di sebagian besar industri di Indonesia masih didominasi oleh pendekatan konvensional \textit{Time-Based Maintenance} (TBM).
+
+\subsection{Model Konseptual Sistem Eksisting}
+Model operasional saat ini dapat digambarkan sebagai proses siklik yang statis, kaku, dan memiliki ketergantungan tinggi pada intervensi manual. Interaksi antar-entitas dalam sistem eksisting berjalan sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Lingkungan (Sumber Ancaman):} Petir menyambar struktur bangunan secara stokastik (acak). Parameter kritis seperti arus puncak ($I_{peak}$) dan muatan ($Q$) terjadi dalam hitungan mikrodetik hingga milidetik, sering kali tanpa diketahui oleh penghuni gedung.
+    \item \textbf{Aset (Objek Terdampak):} Komponen proteksi seperti \textit{Air Terminal}, konduktor penyalur, dan \textit{Surge Protective Device} (SPD) menerima beban stres termal dan mekanis. Akumulasi stres ini menyebabkan degradasi performa, seperti kenaikan resistansi kontak, korosi, atau kejenuhan varistor (MOV).
+    \item \textbf{Manajemen (Pemicu Respon):} Operator gedung atau manajer fasilitas tidak memiliki visibilitas \textit{real-time} terhadap kondisi aset. Pemicu tindakan pemeliharaan sepenuhnya bergantung pada jadwal kalender (misalnya: inspeksi tahunan setiap bulan November sebelum musim hujan), terlepas dari apakah aset tersebut baru saja tersambar petir atau tidak.
+    \item \textbf{Teknisi (Eksekutor):} Pada saat jadwal inspeksi tiba, teknisi melakukan pemeriksaan visual dan pengukuran resistansi pembumian secara manual. Hasil inspeksi dicatat pada formulir kertas (\textit{checklist}) atau \textit{spreadsheet} lokal yang terpisah-pisah (silo data).
+\end{enumerate}
+
+\subsection{Identifikasi Kelemahan Sistem Eksisting}
+Penerapan model TBM murni pada aset yang menghadapi ancaman stokastik seperti petir di daerah tropis memiliki kelemahan fundamental yang signifikan:
+\begin{enumerate}
+    \item \textbf{Masalah ``Titik Buta'' (Blind Spot):} Kelemahan paling kritis adalah adanya jeda waktu yang panjang antara kejadian sambaran dengan jadwal inspeksi berikutnya. Jika sebuah sambaran ekstrem terjadi satu hari setelah inspeksi tahunan selesai, kerusakan fatal (seperti putusnya konduktor utama) akan tetap tidak terdeteksi selama 364 hari berikutnya. Selama periode ``buta'' ini, aset bernilai tinggi di dalam gedung berada dalam risiko total tanpa perlindungan yang memadai.
+    \item \textbf{Inefisiensi Biaya Operasional (Over-Maintenance):} Di sisi lain, jika selama satu tahun tidak terjadi sambaran petir sama sekali, teknisi tetap diwajibkan melakukan inspeksi menyeluruh sesuai jadwal. Hal ini mengakibatkan pemborosan biaya tenaga kerja dan waktu untuk memeriksa aset yang sebenarnya masih dalam kondisi prima (\textit{Good Condition}).
+    \item \textbf{Ketiadaan Data Kuantitatif:} Ketergantungan pada \textit{checklist} manual sering kali hanya menghasilkan data kualitatif (Ok/Tidak Ok). Sulit bagi manajemen untuk melakukan analisis tren degradasi (\textit{trend analysis}) atau memprediksi sisa usia pakai (\textit{Remaining Useful Life}) komponen tanpa data historis yang terstruktur dan terdigitalisasi.
+\end{enumerate}
+
+\section{Analisis Kebutuhan}
+Untuk mengatasi kelemahan-kelemahan yang telah diidentifikasi di atas, dilakukan analisis kebutuhan secara komprehensif yang mencakup identifikasi masalah pengguna, kebutuhan fungsional, dan kebutuhan non-fungsional.
+
+\subsection{Identifikasi Masalah Pengguna}
+Melalui wawancara dan observasi, berikut adalah pemetaan masalah spesifik yang dihadapi oleh dua kelompok pengguna utama:
+
+\begin{enumerate}
+    \item \textbf{Manajer Fasilitas (Facility Manager):}
+    \begin{itemize}
+        \item \textbf{Isu Keamanan:} Tidak memiliki kepastian mengenai status keamanan gedung pasca-badai petir. Sering kali baru mengetahui adanya kerusakan pada SPP setelah terjadi kerusakan sekunder pada peralatan elektronik (misalnya: server \textit{down} atau PABX terbakar).
+        \item \textbf{Isu Anggaran:} Kesulitan menjustifikasi anggaran perbaikan atau penggantian komponen kepada manajemen puncak karena kurangnya data pendukung yang objektif dan berbasis risiko.
+        \item \textbf{Isu Efisiensi:} Merasa terbebani dengan biaya kontrak pemeliharaan rutin yang mahal namun dirasa kurang efektif memberikan jaminan perlindungan.
+    \end{itemize}
+    
+    \item \textbf{Teknisi Lapangan (Field Technician):}
+    \begin{itemize}
+        \item \textbf{Subjektivitas:} Penilaian kondisi visual komponen (seperti tingkat korosi) sering kali bersifat subjektif dan tidak konsisten antara satu teknisi dengan teknisi lainnya.
+        \item \textbf{Data Terfragmentasi:} Kesulitan melacak riwayat perbaikan sebelumnya pada suatu titik inspeksi karena data \textit{logbook} yang sering hilang, rusak, atau tidak terbaca.
+        \item \textbf{Beban Kerja:} Harus memeriksa seluruh titik inspeksi (yang bisa mencapai puluhan titik di satu gedung) dengan prioritas yang sama rata, padahal tingkat kerentanan setiap titik berbeda-beda.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Kebutuhan Fungsional Sistem}
+Berdasarkan identifikasi masalah, sistem yang diusulkan harus mampu menjalankan fungsi-fungsi berikut:
+
+\begin{enumerate}
+    \item \textbf{Manajemen Data Aset (Asset Inventory):}
+    Sistem harus dapat menyimpan dan mengelola \textit{database} digital seluruh komponen proteksi petir, mencakup data spesifikasi teknis (merek, tipe, rating arus), lokasi instalasi, dan tanggal pemasangan.
+    
+    \item \textbf{Input Parameter Kejadian (Event Input):}
+    Sistem harus menyediakan antarmuka untuk memasukkan data kejadian sambaran petir. Parameter minimal yang harus diakomodasi adalah estimasi Arus Puncak ($I_{peak}$) dalam satuan kA. Input ini dapat bersifat entri manual (berdasarkan data BMKG/sistem deteksi eksternal) atau simulasi integrasi data sensor.
+    
+    \item \textbf{Analisis Risiko Cerdas (Fuzzy Inference):}
+    Sistem harus mengimplementasikan mesin inferensi berbasis \textbf{Logika Fuzzy (Metode Mamdani)}. Sistem wajib mampu memproses input variabel yang bersifat samar (seperti ``Arus Sedang'' atau ``Usia Tua'') menjadi sebuah nilai tegas (\textit{crisp}) berupa \textbf{Indeks Urgensi Inspeksi (0-100)}.
+    
+    \item \textbf{Rekomendasi Keputusan Otomatis:}
+    Berdasarkan Indeks Urgensi yang dihasilkan, sistem harus secara otomatis memberikan rekomendasi tindakan yang jelas kepada pengguna, yang diklasifikasikan menjadi tiga level:
+    \begin{itemize}
+        \item \textbf{Aman (Hijau):} Tidak diperlukan tindakan khusus, tunggu jadwal rutin.
+        \item \textbf{Waspada (Kuning):} Dijadwalkan inspeksi dalam waktu dekat (non-kritis).
+        \item \textbf{Bahaya (Merah):} Segera lakukan inspeksi prioritas pada komponen terdampak.
+    \end{itemize}
+    
+    \item \textbf{Mekanisme Umpan Balik (Closed-Loop Feedback):}
+    Sistem harus memiliki fitur \textbf{Logbook Digital} yang memungkinkan teknisi menginput hasil validasi lapangan. Jika sistem memprediksi ``Bahaya'' namun teknisi menemukan kondisi ``Aman'', sistem harus mencatat perbedaan ini sebagai data pembelajaran (kalibrasi) untuk riwayat aset.
+    
+    \item \textbf{Dashboard Pemantauan:}
+    Menyediakan visualisasi data yang intuitif bagi manajemen, menampilkan status kesehatan keseluruhan gedung, grafik tren sambaran, dan daftar tugas (\textit{to-do list}) inspeksi yang tertunda.
+\end{enumerate}
+
+\subsection{Kebutuhan Non-Fungsional}
+Kebutuhan non-fungsional mendefinisikan atribut kualitas dan batasan operasional sistem:
+
+\begin{enumerate}
+    \item \textbf{Aksesibilitas (Web-Based Platform):}
+    Sistem harus dikembangkan sebagai aplikasi berbasis Web (\textit{Web Application}) agar dapat diakses dari berbagai perangkat (PC, Tablet, Smartphone) tanpa perlu instalasi khusus di sisi klien. Hal ini krusial untuk mendukung mobilitas teknisi di lapangan.
+    
+    \item \textbf{Skalabilitas (Multi-Tenancy):}
+    Arsitektur data harus dirancang untuk mendukung konsep \textit{multi-tenancy}, di mana satu instansi aplikasi dapat melayani pengelolaan data dari banyak gedung atau situs berbeda secara terpisah namun terpusat.
+    
+    \item \textbf{Kinerja (Performance):}
+    Waktu pemrosesan inferensi Fuzzy hingga munculnya rekomendasi tidak boleh melebihi 5 detik setelah data diinput, untuk mendukung pengambilan keputusan yang cepat.
+    
+    \item \textbf{Antarmuka Pengguna (Usability):}
+    Desain antarmuka (\textit{User Interface}) harus sederhana dan intuitif. Penggunaan elemen visual seperti \textit{dropdown}, \textit{slider}, dan kode warna (\textit{traffic light}) harus diutamakan untuk meminimalkan kesalahan input data (\textit{human error}) oleh teknisi.
+    
+    \item \textbf{Keamanan Data (Security):}
+    Sistem harus menerapkan mekanisme otentikasi pengguna (\textit{login}) untuk membatasi akses data sensitif infrastruktur hanya kepada personel yang berwenang.
+\end{enumerate}
+
+\section{Analisis Pemilihan Solusi}
+Setelah memahami masalah dan kebutuhan, langkah selanjutnya adalah mengevaluasi berbagai alternatif solusi yang mungkin diterapkan.
+
+\subsection{Alternatif Solusi}
+Terdapat tiga pendekatan utama yang dipertimbangkan dalam penelitian ini:
+
+\begin{enumerate}
+    \item \textbf{Alternatif 1: Optimalisasi Prosedur Manual (TBM+)}
+    Pendekatan ini tetap mempertahankan metode manual namun dengan meningkatkan frekuensi inspeksi (misalnya dari tahunan menjadi triwulanan).
+    \begin{itemize}
+        \item \textbf{Kelebihan:} Biaya investasi awal (\textit{Initial Cost}) sangat rendah karena tidak memerlukan pengadaan sistem atau perangkat keras baru.
+        \item \textbf{Kekurangan:} Biaya operasional (OPEX) akan melonjak drastis akibat kebutuhan tenaga kerja yang lebih besar. Selain itu, metode ini tetap tidak menyelesaikan masalah ``titik buta'' antar jadwal inspeksi; hanya memperpendek durasinya.
+    \end{itemize}
+    
+    \item \textbf{Alternatif 2: Sistem Monitoring IoT Penuh (\textit{Full Online Monitoring})}
+    Pendekatan ini melibatkan pemasangan sensor fisik presisi tinggi (seperti \textit{Rogowski Coil} atau sensor medan magnet) di setiap konduktor penyalur, yang terhubung secara \textit{real-time} ke server pusat.
+    \begin{itemize}
+        \item \textbf{Kelebihan:} Memberikan data yang sangat akurat, objektif, dan \textit{real-time}. Mampu mendeteksi kerusakan saat itu juga.
+        \item \textbf{Kekurangan:} Biaya investasi (CAPEX) sangat tinggi, mencapai ratusan juta rupiah untuk satu gedung. Instalasi bersifat invasif (sering kali memerlukan pemadaman listrik atau pembongkaran jalur kabel), sehingga sulit diterapkan pada bangunan tua (eksisting).
+    \end{itemize}
+    
+    \item \textbf{Alternatif 3: Sistem Pendukung Keputusan Hibrida (Hybrid DSS)}
+    Pendekatan ini menggabungkan deteksi kejadian petir (menggunakan sensor audio murah, data publik BMKG, atau alat penghitung sambaran sederhana) dengan perangkat lunak cerdas berbasis Logika Fuzzy. Sistem memberikan rekomendasi prioritas, dan manusia melakukan validasi akhir.
+    \begin{itemize}
+        \item \textbf{Kelebihan:} Biaya moderat (jauh lebih murah dari IoT penuh). Instalasi non-invasif (hanya perangkat lunak). Memanfaatkan data yang tidak pasti (samar) menjadi keputusan yang berguna. Tetap memberdayakan keahlian teknisi namun dengan arah yang lebih fokus.
+        \item \textbf{Kekurangan:} Akurasi sangat bergantung pada kualitas aturan (\textit{rule base}) Fuzzy yang dibangun dan kedisiplinan operator dalam menginput data validasi.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Analisis Penentuan Solusi}
+Berdasarkan perbandingan ketiga alternatif di atas, penelitian ini memutuskan untuk memilih \textbf{Alternatif 3: Sistem Pendukung Keputusan Hibrida (Hybrid DSS)} sebagai solusi yang diusulkan.
+
+Dasar pertimbangan pemilihan ini adalah faktor \textbf{Kelayakan Ekonomi} dan \textbf{Kesesuaian Konteks Lokal}. Di Indonesia, mayoritas pengelola gedung kesulitan menjustifikasi biaya mahal untuk sistem IoT penuh (Alternatif 2). Di sisi lain, frekuensi petir yang sangat tinggi membuat cara manual (Alternatif 1) menjadi terlalu berisiko dan melelahkan.
+
+Solusi \textit{Hybrid} menawarkan \textit{sweet spot} (titik keseimbangan) terbaik:
+\begin{itemize}
+    \item \textbf{Efisiensi:} Mampu mereduksi beban kerja inspeksi rutin hingga 40-60\% dengan hanya memeriksa saat diperlukan (\textit{Condition-Based}).
+    \item \textbf{Robustness:} Penggunaan Logika Fuzzy memungkinkan sistem tetap bekerja efektif meskipun data input (seperti perkiraan arus petir) tidak memiliki presisi tinggi, berbeda dengan sistem deterministik yang membutuhkan input sensor mahal yang presisi.
+    \item \textbf{Adaptabilitas:} Melalui fitur \textit{Closed-Loop Feedback}, sistem ini dirancang untuk ``belajar'' dari kondisi lapangan, sehingga akurasinya dapat ditingkatkan seiring waktu tanpa perlu mengganti perangkat keras.
+\end{itemize}
+
+Keputusan ini menjadi landasan bagi tahap perancangan sistem yang akan dibahas pada bab selanjutnya.
