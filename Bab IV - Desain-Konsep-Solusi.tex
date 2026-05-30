@@ -36,7 +36,7 @@ Komponen Fuzzy Inference Engine dirancang terdiri dari empat sub-modul yang sali
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{image/architecture.png}
+    \includegraphics[width=0.8\textwidth]{image/architecture.png}
     \caption{Arsitektur Sistem Manajemen Aset (Closed-Loop)}
     \label{fig:arsitektur_sistem}
 \end{figure}
@@ -75,7 +75,7 @@ Kedua adalah Skenario Weak Link, yang terjadi ketika aset kritis menerima beban 
 \section{Mekanisme Pembelajaran Sistem (Feedback Loop)}
 Salah satu keunggulan utama sistem ini adalah kemampuannya untuk melakukan kalibrasi mandiri (\textit{self-calibration}) berdasarkan data validasi lapangan \cite{zhao2021}. Alur data dijelaskan sebagai berikut:
 \begin{enumerate}
-    \item \textbf{Input Pengguna (/textit{Ground Truth}):} Teknisi mengisi formulir logbook pasca-insiden. Misalkan sistem memprediksi status ''Aman'', namun teknisi menemukan bahwa klem Down Conductor terlepas (Status: Rusak).
+    \item \textbf{Input Pengguna (\textit{Ground Truth}):} Teknisi mengisi formulir logbook pasca-insiden. Misalkan sistem memprediksi status ''Aman'', namun teknisi menemukan bahwa klem Down Conductor terlepas (Status: Rusak).
     \item \textbf{Analisis Diskrepanasi:} Sistem membandingkan \textit{Expected Damage} (dari prediksi Fuzzy) dengan \textit{Actual Damage} (dari Logbook).
     \item \textbf{Pembaruan Profil Aset:} Jika terjadi kerusakan tak terduga (Actual > Expected), sistem secara otomatis menurunkan skor kesehatan aset di database. Hal ini membuat sistem lebih sensitif memprediksi bahaya pada insiden berikutnya \cite{arsya2024}.
 \end{enumerate}
