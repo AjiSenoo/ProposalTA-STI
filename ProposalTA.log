@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.12.3)  5 DEC 2025 01:22
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.12.3)  7 MAR 2026 21:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA.tex"
+**"/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA"
 (/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -954,27 +954,6 @@ Package biblatex Warning: The following entry could not be found
 (biblatex)                Please verify the spelling and rerun
 (biblatex)                LaTeX afterwards.
 
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                fishburn1967
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                jauza2024
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                keeney1982
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
 )
 Package biblatex Info: Reference section=0 on input line 201.
 Package biblatex Info: Reference segment=0 on input line 201.
@@ -1100,12 +1079,12 @@ Bab I.
 ]
 
 [2]
-Overfull \hbox (1.52664pt too wide) in paragraph at lines 25--26
+Overfull \hbox (1.52664pt too wide) in paragraph at lines 26--27
 []\TU/TimesNewRoman(0)/m/n/12 Bagaimana merancang arsitektur sistem informasi manajemen aset yang mam-
  []
 
 
-Overfull \hbox (0.73563pt too wide) in paragraph at lines 26--27
+Overfull \hbox (0.73563pt too wide) in paragraph at lines 27--28
 []\TU/TimesNewRoman(0)/m/n/12 Bagaimana mekanisme pencatatan insiden (\TU/TimesNewRoman(0)/m/it/12 digital logbook\TU/TimesNewRoman(0)/m/n/12 ) yang dapat meng-
  []
 
@@ -1405,13 +1384,6 @@ LaTeX Warning: Citation 'araujo2020' on page 20 undefined on input line 55.
 
 [20]
 
-LaTeX Warning: Citation 'fishburn1967' on page 21 undefined on input line 68.
-
-
-LaTeX Warning: Citation 'keeney1982' on page 21 undefined on input line 70.
-
-
-
 [21]
 
 [22]
@@ -1464,10 +1436,6 @@ Overfull \hbox (7.54721pt too wide) in alignment at lines 135--142
 
 
 [24]
-
-LaTeX Warning: Citation 'jauza2024' on page 25 undefined on input line 150.
-
-
 
 [25]
 
@@ -1641,11 +1609,21 @@ Overfull \hbox (1.5837pt too wide) in paragraph at lines 401--401
  []
 
 
+Overfull \hbox (14.1248pt too wide) in paragraph at lines 401--401
+[][]\TU/TimesNewRoman(0)/m/n/12 Keeney, Ralph L. 1982. “  Decision Analysis: An Overview”. Referensi untuk paradigma
+ []
+
+
 
 [41
 
 
 ]
+Overfull \hbox (0.91531pt too wide) in paragraph at lines 401--401
+\TU/TimesNewRoman(0)/m/n/12 Referensi untuk model risiko statis yang diperluas menjadi profil dinamis dalam
+ []
+
+
 
 [42]
 
@@ -1673,12 +1651,12 @@ Package logreq Info: Writing requests to 'ProposalTA.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 31412 strings out of 473832
- 623933 string characters out of 5729481
- 1977840 words of memory out of 5000000
- 54108 multiletter control sequences out of 15000+600000
+ 31428 strings out of 473832
+ 624435 string characters out of 5729481
+ 1977972 words of memory out of 5000000
+ 54124 multiletter control sequences out of 15000+600000
  564042 words of font info for 80 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 79i,10n,93p,1265b,6427s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,10n,93p,1261b,6427s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ProposalTA.xdv (50 pages, 939716 bytes).
+Output written on ProposalTA.pdf (50 pages).

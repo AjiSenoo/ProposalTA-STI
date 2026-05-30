@@ -1,21 +1,18 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'ProposalTA.blg'
-[64] biber-darwin:340> INFO - === Fri Dec  5, 2025, 01:22:50
-[83] Biber.pm:420> INFO - Reading 'ProposalTA.bcf'
-[226] Biber.pm:994> INFO - Found 28 citekeys in bib section 0
-[238] Biber.pm:4463> INFO - Processing section 0
-[247] Biber.pm:4654> INFO - Looking for bibtex file 'daftar-pustaka.bib' for section 0
-[249] bibtex.pm:1713> INFO - LaTeX decoding ...
-[271] bibtex.pm:1519> INFO - Found BibTeX data source 'daftar-pustaka.bib'
-[420] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'variable = shifted' with 'variable = non-ignorable'
-[421] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[421] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'level = 4' with 'level = 2'
-[421] Biber.pm:4283> INFO - Sorting list 'cms/global//global/global/global' of type 'entry' with template 'cms' and locale 'indonesian'
-[421] Biber.pm:4289> INFO - No sort tailoring available for locale 'indonesian'
-[444] bbl.pm:676> INFO - Writing 'ProposalTA.bbl' with encoding 'UTF-8'
-[453] bbl.pm:779> INFO - Output to ProposalTA.bbl
-[454] Biber.pm:131> WARN - I didn't find a database entry for 'araujo2020' (section 0)
-[454] Biber.pm:131> WARN - I didn't find a database entry for 'fishburn1967' (section 0)
-[454] Biber.pm:131> WARN - I didn't find a database entry for 'keeney1982' (section 0)
-[454] Biber.pm:131> WARN - I didn't find a database entry for 'jauza2024' (section 0)
-[454] Biber.pm:133> INFO - WARNINGS: 4
+[94] biber-darwin:340> INFO - === Wed Dec 17, 2025, 05:34:32
+[120] Biber.pm:420> INFO - Reading 'ProposalTA.bcf'
+[339] Biber.pm:994> INFO - Found 28 citekeys in bib section 0
+[359] Biber.pm:4463> INFO - Processing section 0
+[371] Biber.pm:4654> INFO - Looking for bibtex file 'daftar-pustaka.bib' for section 0
+[374] bibtex.pm:1713> INFO - LaTeX decoding ...
+[412] bibtex.pm:1519> INFO - Found BibTeX data source 'daftar-pustaka.bib'
+[701] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'level = 4' with 'level = 2'
+[701] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[701] UCollate.pm:68> INFO - Overriding locale 'indonesian' defaults 'variable = shifted' with 'variable = non-ignorable'
+[701] Biber.pm:4283> INFO - Sorting list 'cms/global//global/global/global' of type 'entry' with template 'cms' and locale 'indonesian'
+[702] Biber.pm:4289> INFO - No sort tailoring available for locale 'indonesian'
+[742] bbl.pm:676> INFO - Writing 'ProposalTA.bbl' with encoding 'UTF-8'
+[759] bbl.pm:779> INFO - Output to ProposalTA.bbl
+[760] Biber.pm:131> WARN - I didn't find a database entry for 'araujo2020' (section 0)
+[760] Biber.pm:133> INFO - WARNINGS: 1

@@ -253,6 +253,38 @@
       \field{pages}{4002}
       \range{pages}{1}
     \endentry
+    \entry{fishburn1967}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=92e75abaed61a56cc025282d5bd3af6c}{%
+           family={Fishburn},
+           familyi={F\bibinitperiod},
+           given={Peter\bibnamedelima C.},
+           giveni={P\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{fullhash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{fullhashraw}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{bibnamehash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{authorbibnamehash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{authornamehash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{authorfullhash}{92e75abaed61a56cc025282d5bd3af6c}
+      \strng{authorfullhashraw}{92e75abaed61a56cc025282d5bd3af6c}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Management Science}
+      \field{note}{Referensi untuk metode Simple Additive Weighting (SAW) dan penjumlahan linier atribut berbobot}
+      \field{number}{7}
+      \field{title}{Methods of Estimating Additive Utilities}
+      \field{volume}{13}
+      \field{year}{1967}
+      \field{pages}{435\bibrangedash 453}
+      \range{pages}{19}
+    \endentry
     \entry{iec62305}{manual}{}{}
       \name{shortauthor}{1}{}{%
         {{un=0,uniquepart=base,hash=1bfbc8812fd493bd4a6c196b196d1291}{%
@@ -282,6 +314,66 @@
       \field{labeltitlesource}{title}
       \field{title}{IEC 62305-2: Protection against lightning - Part 2: Risk management}
       \field{year}{2010}
+    \endentry
+    \entry{keeney1982}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7b8c0f3d5fd42f71c55392e3f590e04d}{%
+           family={Keeney},
+           familyi={K\bibinitperiod},
+           given={Ralph\bibnamedelima L.},
+           giveni={R\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{fullhash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{fullhashraw}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{bibnamehash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{authorbibnamehash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{authornamehash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{authorfullhash}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \strng{authorfullhashraw}{7b8c0f3d5fd42f71c55392e3f590e04d}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Operations Research}
+      \field{note}{Referensi untuk paradigma pengambilan keputusan dan Value-Focused Thinking}
+      \field{number}{5}
+      \field{title}{Decision Analysis: An Overview}
+      \field{volume}{30}
+      \field{year}{1982}
+      \field{pages}{803\bibrangedash 838}
+      \range{pages}{36}
+    \endentry
+    \entry{jauza2024}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d6fa711b0fa09e0f63f4d0d6771a92e0}{%
+           family={Lathifah},
+           familyi={L\bibinitperiod},
+           given={Jauza},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{fullhash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{fullhashraw}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{bibnamehash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{authorbibnamehash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{authornamehash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{authorfullhash}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \strng{authorfullhashraw}{d6fa711b0fa09e0f63f4d0d6771a92e0}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Tugas Akhir}
+      \field{note}{Referensi untuk model risiko statis yang diperluas menjadi profil dinamis dalam penelitian ini}
+      \field{title}{Pengembangan Modul Visualisasi Rolling Sphere Method dan Analisis Risiko pada Perangkat Lunak Sistem Proteksi Petir}
+      \field{year}{2024}
     \endentry
     \entry{maiziko2024}{misc}{}{}
       \name{author}{1}{}{%
@@ -886,9 +978,6 @@
     \endentry
   \enddatalist
   \missing{araujo2020}
-  \missing{fishburn1967}
-  \missing{jauza2024}
-  \missing{keeney1982}
 \endrefsection
 \endinput
 

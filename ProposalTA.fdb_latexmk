@@ -1,17 +1,17 @@
 # Fdb version 4
-["biber ProposalTA"] 1764872568.61383 "ProposalTA.bcf" "ProposalTA.bbl" "ProposalTA" 1764872579.27089 0
-  "ProposalTA.bcf" 1764872576.81414 207574 7395b844673fd39a3e38de25377879a4 "xelatex"
-  "daftar-pustaka.bib" 1764872529.76559 8752 0c7ed47accdb21c3a127b4299b50809b ""
+["biber ProposalTA"] 1765924469.01648 "ProposalTA.bcf" "ProposalTA.bbl" "ProposalTA" 1765924495.46283 0
+  "ProposalTA.bcf" 1765924492.34871 207574 7395b844673fd39a3e38de25377879a4 "xelatex"
+  "daftar-pustaka.bib" 1765924424.2483 9737 6ce4b44f42c6cb25de3bff0c5355356a ""
   (generated)
   "ProposalTA.bbl"
   "ProposalTA.blg"
   (rewritten before read)
-["xdvipdfmx"] 1764872576.95864 "ProposalTA.xdv" "ProposalTA.pdf" "ProposalTA" 1764872579.27403 0
-  "ProposalTA.xdv" 1764872576.81558 939716 94cab2f2f68265c7451d06e3ae337e59 "xelatex"
+["xdvipdfmx"] 1765924492.56389 "ProposalTA.xdv" "ProposalTA.pdf" "ProposalTA" 1765924495.46692 0
+  "ProposalTA.xdv" 1765924492.35276 946752 c3355a290a5046da4e3223f957e62f02 "xelatex"
   (generated)
   "ProposalTA.pdf"
   (rewritten before read)
-["xelatex"] 1764872571.20753 "/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA.tex" "ProposalTA.xdv" "ProposalTA" 1764872579.27099 0
+["xelatex"] 1765924482.8731 "/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA.tex" "ProposalTA.xdv" "ProposalTA" 1765924495.46309 0
   "/Users/senoaji/Documents/Kuliah/Tugas Akhir/ProposalTA-STI-main/ProposalTA.tex" 1764818597.44055 12240 b44134af9650187c64168a0a6c6b9f53 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -149,20 +149,20 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
   "/usr/local/texlive/2025/texmf-var/web2c/xetex/xelatex.fmt" 1764748667 5639817 09f1cb50ecea0b74565469c3fc0012ed ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "Bab I - Pendahuluan.tex" 1764856957.5597 12904 48cb968d9d1c0fe9a37e02a54707f71a ""
+  "Bab I - Pendahuluan.tex" 1765924177.73844 12903 862209a1c757ae237945aeb77be29369 ""
   "Bab II - Studi-Literatur.tex" 1764863201.38246 25389 9ddeceaa0d5c371a411b9d784311a922 ""
   "Bab III - Analisis-Masalah.tex" 1764867239.76472 27241 138a596648f85adc72259e870930f3e2 ""
-  "Bab IV - Desain-Konsep-Solusi.tex" 1764868955.07655 9543 6668a8f5dc3004dd4eb129593b283dec ""
+  "Bab IV - Desain-Konsep-Solusi.tex" 1765923693.64546 9543 14e43bbd2eb21e5caafe863cbfa0dea5 ""
   "Bab V - Rencana-Selanjutnya.tex" 1764869296.32785 8718 062c43b158909806e031181691226b97 ""
-  "ProposalTA.aux" 1764872576.36555 25220 54bb2699b9218d6a1ba5caef669ba9f5 "xelatex"
-  "ProposalTA.bbl" 1764872571.18277 36958 a4029901f262704b30a9e691624b5171 "biber ProposalTA"
-  "ProposalTA.lof" 1764872576.81547 5244 b2cf6db3b295945ffb7364532c66f419 "xelatex"
-  "ProposalTA.lol" 1764872574.56887 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "ProposalTA.lot" 1764872576.81552 5828 b970c23a4cacc87109408f6926f6d6fb "xelatex"
-  "ProposalTA.out" 1764872576.80918 14726 ed08e7520de99e9670a2aa4276c8a5b9 "xelatex"
-  "ProposalTA.run.xml" 1764872576.81524 2420 213a90b5970b004a123579c946b55427 "xelatex"
+  "ProposalTA.aux" 1765924491.66097 25863 12ed0c13e0af1521e201aeb158efd444 "xelatex"
+  "ProposalTA.bbl" 1765924473.38702 41111 f1ae14be96a3d26c1bf72472a9fb2c9e "biber ProposalTA"
+  "ProposalTA.lof" 1765924492.35161 5622 c69688b2e444576b3dffbd7647c0d897 "xelatex"
+  "ProposalTA.lol" 1765924488.59919 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "ProposalTA.lot" 1765924492.35215 6206 60e13eb743fb9535f91ee9dc57445a6c "xelatex"
+  "ProposalTA.out" 1765924492.34101 14726 ed08e7520de99e9670a2aa4276c8a5b9 "xelatex"
+  "ProposalTA.run.xml" 1765924492.3511 2420 213a90b5970b004a123579c946b55427 "xelatex"
   "ProposalTA.tex" 1764818597.44055 12240 b44134af9650187c64168a0a6c6b9f53 ""
-  "ProposalTA.toc" 1764872576.8154 11066 14bf4de602540b1f2656ad1f4e84cf22 "xelatex"
+  "ProposalTA.toc" 1765924492.35134 11444 5c074142f0a6a79348559b55fd986194 "xelatex"
   "image/ERD.png" 1764690045.59248 372432 13035a3c3916d5807df894228c935d7a ""
   "image/architecture.png" 1764688367.79731 322823 fe7310838176d56d9d4506683f81b17c ""
   "image/ganesha.jpg" 1764089144 204312 0727b11a021a00ed8072dfbbb26b807b ""
